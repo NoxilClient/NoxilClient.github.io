@@ -1154,49 +1154,101 @@
       border: 1px solid rgba(139, 92, 246, 0.16);
     }
     .market-cape.empty { color: var(--text-mute); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; padding: 0 14px; text-align: center; }
-    .player { position: relative; width: 100px; height: 162px; }
-    .pp-head {
-      position: absolute; left: 50%; top: 2px; transform: translateX(-50%);
-      width: 30px; height: 30px; border-radius: 6px;
-      background: linear-gradient(160deg, #4c1d95, #2a1458);
-      box-shadow: inset 0 -4px 7px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(196,181,253,0.3);
+    /* 3D Steve back preview with cape */
+    .steve-scene {
+      position: relative; width: 100%; height: 176px;
+      display: grid; place-items: center; overflow: hidden;
+      perspective: 640px;
     }
-    .pp-head::after {
-      content: ""; position: absolute; inset: 0; border-radius: 6px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.06), transparent 55%);
+    .steve {
+      position: relative; width: 108px; height: 146px;
+      transform-style: preserve-3d;
+      transform: rotateX(-7deg) rotateY(24deg);
     }
-    .pp-torso {
-      position: absolute; left: 50%; top: 35px; transform: translateX(-50%);
-      width: 38px; height: 52px; border-radius: 7px;
-      background: linear-gradient(160deg, #3b1d75, #1b0e34);
-      box-shadow: inset 0 0 0 1px rgba(196,181,253,0.18);
+    .box { position: absolute; transform-style: preserve-3d; width: var(--w); height: var(--h); }
+    .box i { position: absolute; left: 50%; top: 50%; display: block; }
+    .box .f-back {
+      width: var(--w); height: var(--h);
+      transform: translate(-50%, -50%) translateZ(calc(var(--d) / 2));
+      background: var(--back);
     }
-    .pp-arm {
-      position: absolute; top: 37px; width: 12px; height: 49px; border-radius: 6px;
-      background: linear-gradient(160deg, #3b1d75, #1b0e34);
-      box-shadow: inset 0 0 0 1px rgba(196,181,253,0.1);
+    .box .f-front {
+      width: var(--w); height: var(--h);
+      transform: translate(-50%, -50%) rotateY(180deg) translateZ(calc(var(--d) / 2));
+      background: var(--front, var(--back));
     }
-    .pp-arm.l { left: calc(50% - 34px); }
-    .pp-arm.r { right: calc(50% - 34px); }
-    .pp-leg {
-      position: absolute; top: 90px; width: 17px; height: 58px; border-radius: 6px;
-      background: linear-gradient(160deg, #2c1559, #160b2a);
-      box-shadow: inset 0 0 0 1px rgba(196,181,253,0.08);
+    .box .f-left {
+      width: var(--d); height: var(--h);
+      transform: translate(-50%, -50%) rotateY(-90deg) translateZ(calc(var(--w) / 2));
+      background: var(--side, var(--back));
     }
-    .pp-leg.l { left: calc(50% - 19px); }
-    .pp-leg.r { right: calc(50% - 19px); }
+    .box .f-right {
+      width: var(--d); height: var(--h);
+      transform: translate(-50%, -50%) rotateY(90deg) translateZ(calc(var(--w) / 2));
+      background: var(--side, var(--back));
+    }
+    .box .f-top {
+      width: var(--w); height: var(--d);
+      transform: translate(-50%, -50%) rotateX(90deg) translateZ(calc(var(--h) / 2));
+      background: var(--top, var(--side, var(--back)));
+    }
+    .box .f-bottom {
+      width: var(--w); height: var(--d);
+      transform: translate(-50%, -50%) rotateX(-90deg) translateZ(calc(var(--h) / 2));
+      background: var(--side, var(--back));
+    }
+    /* Minecraft Steve palette (back view) */
+    .s-head {
+      --w: 38px; --h: 38px; --d: 38px;
+      left: 50%; top: 2px; margin-left: -19px;
+      --back: linear-gradient(180deg, #4a2c1b 0%, #3b2214 58%, #2c180e 100%);
+      --side: linear-gradient(180deg, #3e2516, #29160c);
+      --top: #372013;
+    }
+    .s-torso {
+      --w: 40px; --h: 60px; --d: 24px;
+      left: 50%; top: 38px; margin-left: -20px;
+      --back: linear-gradient(180deg, #0bb3b3 0%, #009c9c 62%, #008383 100%);
+      --side: linear-gradient(180deg, #078f8f, #006f6f);
+      --top: #0ba4a4;
+    }
+    .s-arm {
+      --w: 14px; --h: 60px; --d: 20px;
+      top: 38px;
+      --back: linear-gradient(180deg, #0da6a6 0%, #009595 52%, #b07a55 52%, #9c6847 100%);
+      --side: linear-gradient(180deg, #0a8a8a 0%, #007a7a 52%, #966343 52%, #855639 100%);
+      --top: #0da6a6;
+    }
+    .s-arm.l { left: calc(50% - 34px); }
+    .s-arm.r { left: calc(50% + 20px); }
+    .s-leg-top {
+      --w: 18px; --h: 10px; --d: 22px;
+      top: 96px;
+      --back: linear-gradient(180deg, #38478f, #2c3872);
+      --side: #263163;
+    }
+    .s-leg-top.l { left: calc(50% - 20px); }
+    .s-leg-top.r { left: calc(50% + 2px); }
+    .cape-wrap {
+      position: absolute; left: 50%; top: 40px;
+      width: 54px; height: 98px;
+      transform: translateX(-50%) translateZ(17px);
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
     .pp-cape {
-      position: absolute; left: 50%; top: 37px; transform: translateX(-50%);
-      width: 64px; height: 96px; object-fit: cover; object-position: center;
-      z-index: 3; border-radius: 3px 3px 6px 6px;
-      clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
-      filter: drop-shadow(0 10px 14px rgba(0,0,0,0.58));
-      border: 1px solid rgba(196,181,253,0.25);
+      display: block; width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      border-radius: 2px 2px 5px 5px;
+      clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.55));
+      box-shadow: inset 0 0 0 1px rgba(196,181,253,0.28);
+      background: rgba(26,13,52,0.6);
     }
     .pp-shadow {
-      position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
-      width: 74px; height: 12px; border-radius: 50%;
-      background: radial-gradient(ellipse, rgba(139,92,246,0.3), transparent 70%);
+      position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%);
+      width: 86px; height: 14px; border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(139,92,246,0.28), transparent 70%);
     }
     .market-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .market-meta strong { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1898,26 +1950,46 @@
         const preview = document.createElement('div');
         preview.className = 'market-cape';
         if (imgSrc) {
-          const player = document.createElement('div');
-          player.className = 'player';
-          ['pp-shadow', 'pp-leg l', 'pp-leg r', 'pp-arm l', 'pp-arm r', 'pp-torso', 'pp-head'].forEach(cls => {
-            const part = document.createElement('span');
-            part.className = cls;
-            player.appendChild(part);
-          });
+          const stage = document.createElement('div');
+          stage.className = 'steve-scene';
+          const steve = document.createElement('div');
+          steve.className = 'steve player';
+          const addBox = (cls, faces) => {
+            const box = document.createElement('div');
+            box.className = 'box ' + cls;
+            faces.forEach(f => {
+              const face = document.createElement('i');
+              face.className = 'f-' + f;
+              box.appendChild(face);
+            });
+            steve.appendChild(box);
+          };
+          addBox('s-head', ['back', 'front', 'left', 'right', 'top', 'bottom']);
+          addBox('s-torso', ['back', 'front', 'left', 'right', 'top', 'bottom']);
+          addBox('s-arm l', ['back', 'front', 'left', 'right', 'top', 'bottom']);
+          addBox('s-arm r', ['back', 'front', 'left', 'right', 'top', 'bottom']);
+          addBox('s-leg-top l', ['back', 'front', 'left', 'right', 'top', 'bottom']);
+          addBox('s-leg-top r', ['back', 'front', 'left', 'right', 'top', 'bottom']);
+          const capeWrap = document.createElement('div');
+          capeWrap.className = 'cape-wrap';
           const img = document.createElement('img');
           img.className = 'pp-cape';
           img.src = imgSrc;
-          img.alt = 'Cape ' + (cape.name || '') + ' su un player';
+          img.alt = 'Cape ' + (cape.name || '') + ' sulla schiena di Steve';
           img.loading = 'lazy';
           img.decoding = 'async';
           img.addEventListener('error', () => {
-            player.remove();
+            steve.remove();
             preview.classList.add('empty');
             preview.textContent = 'Anteprima non disponibile';
           });
-          player.appendChild(img);
-          preview.appendChild(player);
+          capeWrap.appendChild(img);
+          steve.appendChild(capeWrap);
+          const shadow = document.createElement('span');
+          shadow.className = 'pp-shadow';
+          stage.appendChild(shadow);
+          stage.appendChild(steve);
+          preview.appendChild(stage);
         } else {
           preview.classList.add('empty');
           preview.textContent = 'Nessuna anteprima';
