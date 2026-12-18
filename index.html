@@ -46,7 +46,6 @@
         radial-gradient(ellipse 80% 55% at 50% -12%, rgba(139, 92, 246, 0.26), transparent 65%),
         radial-gradient(circle at 86% 22%, rgba(168, 85, 247, 0.14), transparent 46%),
         radial-gradient(circle at 8% 75%, rgba(124, 58, 237, 0.10), transparent 45%);
-      background-attachment: fixed;
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
@@ -71,7 +70,6 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(650px circle at var(--mx, 50%) var(--my, 18%), rgba(139, 92, 246, 0.07), transparent 65%),
         radial-gradient(ellipse 80% 48% at 50% -10%, rgba(255, 255, 255, 0.08), transparent 72%),
         radial-gradient(circle at 86% 30%, rgba(167, 139, 250, 0.045), transparent 45%);
     }
@@ -103,9 +101,7 @@
       height: 66px;
       padding: 0 22px;
       border-radius: 18px;
-      background: rgba(15, 10, 26, 0.84);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      background: rgba(15, 10, 26, 0.97);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -317,7 +313,6 @@
       border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
       color: #ffffff;
       font-weight: 600;
       font-size: 0.92rem;
@@ -358,7 +353,6 @@
       border-radius: 24px;
       background: linear-gradient(160deg, rgba(32, 20, 52, 0.9), rgba(14, 9, 24, 0.95));
       border: 1px solid rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(24px);
       padding: 24px;
       box-shadow:
         0 35px 95px rgba(0, 0, 0, 0.85),
@@ -578,7 +572,6 @@
       border-radius: 22px;
       background: var(--surface);
       border: 1px solid var(--border);
-      backdrop-filter: blur(18px);
       padding: 28px;
       transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
     }
@@ -659,87 +652,6 @@
       font-size: 0.73rem;
       color: var(--sky);
     }
-
-    .radial-stage {
-      height: 290px;
-      display: grid;
-      place-items: center;
-      position: relative;
-      user-select: none;
-    }
-
-    .radial-ring {
-      width: 196px;
-      height: 196px;
-      border-radius: 50%;
-      border: 2px solid rgba(139, 92, 246, 0.55);
-      background: radial-gradient(circle, rgba(24, 14, 40, 0.95) 55%, rgba(76, 29, 149, 0.45) 100%);
-      box-shadow: 0 0 40px rgba(139, 92, 246, 0.14);
-      display: grid;
-      place-items: center;
-      position: relative;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .radial-hex {
-      width: 78px;
-      height: 78px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(196, 181, 253, 0.7);
-      background: rgba(14, 9, 24, 0.9);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      z-index: 2;
-    }
-
-    .radial-hex strong {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-    }
-
-    .radial-hex small {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.58rem;
-      color: var(--sky);
-    }
-
-    .rad-node {
-      position: absolute;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      text-align: center;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.2s ease;
-    }
-
-    .rad-node span {
-      display: block;
-      font-size: 0.6rem;
-      color: var(--text-mute);
-    }
-
-    .rad-node.active {
-      background: rgba(139, 92, 246, 0.16);
-      border-color: rgba(139, 92, 246, 0.55);
-      color: #ffffff;
-    }
-
-    .rad-node.active span {
-      color: var(--sky);
-    }
-
-    .rad-top { top: 4px; left: 50%; transform: translateX(-50%); }
-    .rad-right { right: 6px; top: 50%; transform: translateY(-50%); }
-    .rad-bottom { bottom: 4px; left: 50%; transform: translateX(-50%); }
-    .rad-left { left: 6px; top: 50%; transform: translateY(-50%); }
-
     .mini-mods-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -835,7 +747,6 @@
       border-radius: 22px;
       background: var(--surface);
       border: 1px solid var(--border);
-      backdrop-filter: blur(18px);
       padding: 30px;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
@@ -924,7 +835,6 @@
       border-radius: 24px;
       background: var(--surface);
       border: 1px solid var(--border);
-      backdrop-filter: blur(20px);
       padding: 28px;
     }
 
@@ -1190,6 +1100,75 @@
       .hero-stats { grid-template-columns: 1fr; }
       .lp-shields, .mini-mods-grid { grid-template-columns: 1fr; }
     }
+
+    /* Performance & accessibility */
+    .section { content-visibility: auto; contain-intrinsic-size: 760px; }
+    .hero { content-visibility: visible; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+      #cosmos-canvas { display: none; }
+    }
+    .nav-online {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 13px; border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; font-weight: 700; text-decoration: none;
+      white-space: nowrap;
+    }
+    .online-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+    }
+    .status-pill .online-part { color: #86efac; }
+    .market-live {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 14px; border-radius: 999px;
+      background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.32);
+      color: #86efac; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; font-weight: 700;
+    }
+    .market-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
+    }
+    .market-card {
+      border-radius: 20px; padding: 16px;
+      background: linear-gradient(165deg, rgba(26, 17, 44, 0.94), rgba(13, 9, 23, 0.96));
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .market-card:hover { transform: translateY(-3px); border-color: var(--border-hover); }
+    .market-cape {
+      height: 150px; border-radius: 14px; padding: 12px;
+      background:
+        linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(15, 10, 26, 0.85)),
+        repeating-conic-gradient(rgba(255,255,255,0.035) 0% 25%, transparent 0% 50%) 0 0 / 18px 18px;
+      display: grid; place-items: center; overflow: hidden;
+    }
+    .market-cape img { max-width: 100%; max-height: 126px; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5)); }
+    .market-cape.empty { color: var(--text-mute); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; }
+    .market-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .market-meta strong { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .market-author { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-mute); }
+    .market-price {
+      display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+      padding: 4px 9px; border-radius: 8px;
+      background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #d8c8ff; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700;
+    }
+    .market-skeleton {
+      height: 222px; border-radius: 20px;
+      background: linear-gradient(100deg, rgba(255,255,255,0.03) 20%, rgba(139,92,246,0.10) 40%, rgba(255,255,255,0.03) 60%);
+      background-size: 200% 100%; animation: shimmer 1.4s linear infinite;
+      border: 1px solid var(--border);
+    }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    .market-note { margin-top: 18px; color: var(--text-dim); font-size: 0.86rem; text-align: center; }
+    .market-note a { color: #c4b5fd; }
+    @media (max-width: 1000px) { .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 1000px) { .nav-online { display: none; } }
+    @media (max-width: 600px) { .market-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -1208,13 +1187,14 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#ecosystem">Features</a>
-        <a href="#ingame">In-Game UI</a>
+        <a href="#marketplace">Marketplace</a>
         <a href="#news">News</a>
         <a href="#benchmark">Benchmark</a>
         <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
       </nav>
 
       <div class="nav-cta">
+        <a href="#marketplace" class="nav-online" title="Giocatori online in questo momento"><span class="online-dot"></span><span id="nav-online-count">—</span> online</a>
         <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-outline">Discord</a>
         <a href="#download" class="btn-white">Download</a>
       </div>
@@ -1227,7 +1207,7 @@
       <div>
         <div class="status-pill">
           <span class="pulse"></span>
-          <span>ALL 3 VERSIONS FINISHED &bull; ORIGINAL LAUNCHER IN PROGRESS</span>
+          <span>ALL 3 VERSIONS FINISHED &bull; ORIGINAL LAUNCHER IN PROGRESS</span><span class="online-part">&bull; <strong id="hero-online-count">—</strong> ONLINE</span>
         </div>
 
         <h1>
@@ -1255,8 +1235,8 @@
             <span>macOS</span>
           </a>
 
-          <a href="#ingame" class="cta-hero-secondary">
-            <span>Preview In-Game UI</span>
+          <a href="#marketplace" class="cta-hero-secondary">
+            <span>Live Marketplace</span>
           </a>
         </div>
 
@@ -1290,7 +1270,7 @@
         </div>
 
         <div class="version-selector" id="ver-selector">
-          <div class="ver-option selected" data-ver="26.3 Fabric" data-desc="26.3 Fabric — Radial Menu, HUD Editor, Shader Post-FX & 40+ Mods finished.">
+          <div class="ver-option selected" data-ver="26.3 Fabric" data-desc="26.3 Fabric — ClickGUI, HUD Editor, Keystrokes & FPS Boost finished.">
             <div class="ver-info">
               <strong>Minecraft 26.3 Fabric</strong>
               <small>Completed &bull; Ready to launch</small>
@@ -1316,7 +1296,7 @@
         </div>
 
         <div class="ver-detail-strip" id="ver-detail">
-          26.3 Fabric — Radial Menu, HUD Editor, Shader Post-FX &amp; 40+ Mods finished.
+          26.3 Fabric — ClickGUI, HUD Editor, Keystrokes &amp; FPS Boost finished.
         </div>
 
         <div class="lp-shields">
@@ -1448,106 +1428,32 @@
       </div>
     </section>
 
-    <!-- Interactive In-Game UI Preview -->
-    <section id="ingame" class="section reveal">
+    <!-- Live Marketplace Section -->
+    <section id="marketplace" class="section reveal">
       <div class="section-head">
         <div>
-          <div class="eyebrow">26.3 Fabric In-Game Experience</div>
-          <h2 class="section-title">Radial Menu &amp; 40+ Built-In Mods</h2>
+          <div class="eyebrow">Noxil Marketplace &bull; Live Backend</div>
+          <h2 class="section-title">Capes from the community</h2>
         </div>
         <p class="section-note">
-          Try the interactive preview below: scroll or click on the Noxil radial wheel and toggle modules just like inside Minecraft.
+          Real capes published on the Noxil Marketplace server. Buy, equip and show them in-game across all supported versions.
         </p>
       </div>
 
-      <div class="ingame-showcase">
-        <!-- Radial Wheel Preview -->
-        <div class="radial-demo-box">
-          <div class="demo-top">
-            <span>RIGHT-SHIFT RADIAL MENU</span>
-            <span id="radial-active-label">SELECTED: HUD</span>
-          </div>
-
-          <div class="radial-stage" id="radial-stage" title="Scroll wheel or click an option">
-            <div class="rad-node rad-top active" data-idx="0" data-name="HUD">HUD<span>HUD EDITOR</span></div>
-            <div class="rad-node rad-right" data-idx="1" data-name="MOD">MOD<span>40+ MODS</span></div>
-            <div class="rad-node rad-bottom" data-idx="2" data-name="PRO">PRO<span>PROFILES</span></div>
-            <div class="rad-node rad-left" data-idx="3" data-name="FPS">FPS<span>FPS BOOST</span></div>
-
-            <div class="radial-ring" id="radial-ring">
-              <div class="radial-hex">
-                <strong>NOXIL</strong>
-                <small>CLIENT</small>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mods Grid Preview -->
-        <div class="mods-demo-box">
-          <div class="demo-top">
-            <span>NOXIL MODS GRID</span>
-            <span>Click to toggle &bull; Right-click Settings</span>
-          </div>
-
-          <div class="mini-mods-grid" id="mini-mods-grid">
-            <div class="mini-mod-card">
-              <span class="mini-dot"></span>
-              <strong>Keystrokes</strong>
-              <small>DISABLED</small>
-              <div class="mini-switch"></div>
-            </div>
-            <div class="mini-mod-card">
-              <span class="mini-dot"></span>
-              <strong>Armor HUD</strong>
-              <small>DISABLED</small>
-              <div class="mini-switch"></div>
-            </div>
-            <div class="mini-mod-card">
-              <span class="mini-dot"></span>
-              <strong>Potion FX</strong>
-              <small>DISABLED</small>
-              <div class="mini-switch"></div>
-            </div>
-            <div class="mini-mod-card">
-              <span class="mini-dot"></span>
-              <strong>Crosshair</strong>
-              <small>DISABLED</small>
-              <div class="mini-switch"></div>
-            </div>
-            <div class="mini-mod-card">
-              <span class="mini-dot"></span>
-              <strong>Block Overlay</strong>
-              <small>DISABLED</small>
-              <div class="mini-switch"></div>
-            </div>
-            <div class="mini-mod-card">
-              <span class="mini-dot"></span>
-              <strong>Compass</strong>
-              <small>DISABLED</small>
-              <div class="mini-switch"></div>
-            </div>
-            <div class="mini-mod-card on">
-              <span class="mini-dot"></span>
-              <strong>Toggle Sprint</strong>
-              <small>ENABLED</small>
-              <div class="mini-switch"></div>
-            </div>
-            <div class="mini-mod-card on">
-              <span class="mini-dot"></span>
-              <strong>TNT Timer</strong>
-              <small>ENABLED</small>
-              <div class="mini-switch"></div>
-            </div>
-            <div class="mini-mod-card on">
-              <span class="mini-dot"></span>
-              <strong>Item Physics</strong>
-              <small>ENABLED</small>
-              <div class="mini-switch"></div>
-            </div>
-          </div>
-        </div>
+      <div class="market-live" aria-live="polite">
+        <span class="online-dot"></span>
+        <span><strong id="market-online-count">—</strong> players online &bull; <span id="market-cape-count">—</span> capes live</span>
       </div>
+
+      <div class="market-grid" id="market-grid" style="margin-top:18px">
+        <div class="market-skeleton"></div>
+        <div class="market-skeleton"></div>
+        <div class="market-skeleton"></div>
+        <div class="market-skeleton"></div>
+      </div>
+      <p class="market-note" id="market-note">
+        Open the Noxil Launcher to submit your own capes, earn coins and equip them in-game. <a href="#download">Download the launcher</a>
+      </p>
     </section>
 
     <!-- News Section -->
@@ -1575,7 +1481,7 @@
           <div class="news-subgrid">
             <div class="news-subbox">
               <strong>26.3 Fabric — Finished</strong>
-              <span>Core integration, radial menu, HUD editor, and modules are completely finished and ready.</span>
+              <span>Core integration, ClickGUI, HUD editor, keystrokes, and modules are completely finished and ready.</span>
             </div>
             <div class="news-subbox">
               <strong>1.21.11 — Finished</strong>
@@ -1641,7 +1547,7 @@
   <footer>
     © 2026 Noxil Client (noxilclient.github.io) &bull;
     <a href="#ecosystem">Features</a> &bull;
-    <a href="#ingame">In-Game UI</a> &bull;
+    <a href="#marketplace">Marketplace</a> &bull;
     <a href="#news">News</a> &bull;
     <a href="#benchmark">Benchmark</a> &bull;
     <a href="#download">Download</a> &bull;
@@ -1649,24 +1555,35 @@
   </footer>
 
   <script>
-    // Mouse Spotlight
-    (function () {
-      const spot = document.getElementById('spotlight');
-      window.addEventListener('mousemove', (e) => {
-        spot.style.setProperty('--mx', `${e.clientX}px`);
-        spot.style.setProperty('--my', `${e.clientY}px`);
-      });
-    })();
-
-    // Orbital & Starfield Canvas
+    // Lightweight Starfield Canvas (optimized: low DPR, fewer stars, pauses when hidden)
     (function () {
       const canvas = document.getElementById('cosmos-canvas');
-      const ctx = canvas.getContext('2d');
-      let W = 0, H = 0, stars = [];
-      let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
+      if (!canvas) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) { canvas.style.display = 'none'; return; }
+      const ctx = canvas.getContext('2d', { alpha: true });
+      let W = 0, H = 0, stars = [], rafId = 0, running = false;
+
+      function createStars() {
+        const small = W < 900;
+        const count = small ? 28 : Math.min(70, Math.max(36, Math.floor((W * H) / 32000)));
+        stars = [];
+        for (let i = 0; i < count; i++) {
+          const depth = Math.random();
+          stars.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 0.5 + depth * 1.35,
+            vy: 0.06 + depth * 0.28,
+            alpha: 0.2 + depth * 0.65,
+            phase: Math.random() * Math.PI * 2,
+            twinkle: 0.006 + Math.random() * 0.018
+          });
+        }
+      }
 
       function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
         W = window.innerWidth;
         H = window.innerHeight;
         canvas.width = Math.floor(W * dpr);
@@ -1675,92 +1592,63 @@
         createStars();
       }
 
-      function createStars() {
-        const count = Math.min(240, Math.max(110, Math.floor((W * H) / 8000)));
-        stars = [];
-        for (let i = 0; i < count; i++) {
-          const depth = Math.random();
-          stars.push({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            r: 0.5 + depth * 1.55,
-            vy: 0.08 + depth * 0.36,
-            depth,
-            alpha: 0.22 + depth * 0.75,
-            phase: Math.random() * Math.PI * 2,
-            twinkle: 0.008 + Math.random() * 0.022
-          });
-        }
-      }
-
-      window.addEventListener('mousemove', (e) => {
-        targetX = (e.clientX / Math.max(1, W) - 0.5) * 30;
-        targetY = (e.clientY / Math.max(1, H) - 0.5) * 22;
-      });
-
-      function drawOrbitRings(t) {
-        const cx = W * 0.78 + mouseX * 0.85;
-        const cy = H * 0.24 + mouseY * 0.85;
-
+      function drawOrbit(t) {
+        const cx = W - Math.min(220, W * 0.22);
+        const cy = Math.min(190, H * 0.22);
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(-0.34 + Math.sin(t * 0.00025) * 0.03);
-
         ctx.strokeStyle = 'rgba(139, 92, 246, 0.08)';
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.ellipse(0, 0, 265, 70, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, 250, 66, 0, 0, Math.PI * 2);
         ctx.stroke();
-
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+        const angle = t * 0.0004;
+        ctx.fillStyle = 'rgba(139, 92, 246, 0.8)';
         ctx.beginPath();
-        ctx.ellipse(0, 0, 365, 98, 0, 0, Math.PI * 2);
-        ctx.stroke();
-
-        const angle = t * 0.00045;
-        const sx = Math.cos(angle) * 265;
-        const sy = Math.sin(angle) * 70;
-        ctx.fillStyle = 'rgba(139, 92, 246, 0.85)';
-        ctx.beginPath();
-        ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
+        ctx.arc(Math.cos(angle) * 250, Math.sin(angle) * 66, 2.2, 0, Math.PI * 2);
         ctx.fill();
-
         ctx.restore();
       }
 
       function loop(t) {
+        if (!running) return;
         ctx.clearRect(0, 0, W, H);
-        mouseX += (targetX - mouseX) * 0.05;
-        mouseY += (targetY - mouseY) * 0.05;
-
-        drawOrbitRings(t);
-
+        drawOrbit(t);
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
           s.y += s.vy;
           s.phase += s.twinkle;
-
-          if (s.y > H + 4) {
-            s.y = -4;
-            s.x = Math.random() * W;
-          }
-
-          const px = s.x + mouseX * s.depth;
-          const py = s.y + mouseY * s.depth;
+          if (s.y > H + 4) { s.y = -4; s.x = Math.random() * W; }
           const a = Math.min(1, s.alpha * (0.72 + 0.28 * Math.sin(s.phase)));
-
+          ctx.fillStyle = `rgba(255, 255, 255, ${a.toFixed(2)})`;
           ctx.beginPath();
-          ctx.arc(px, py, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${a.toFixed(3)})`;
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fill();
         }
+        rafId = requestAnimationFrame(loop);
+      }
 
-        requestAnimationFrame(loop);
+      function start() {
+        if (running || document.hidden) return;
+        running = true;
+        rafId = requestAnimationFrame(loop);
+      }
+      function stop() {
+        running = false;
+        cancelAnimationFrame(rafId);
       }
 
       resize();
-      window.addEventListener('resize', resize);
-      requestAnimationFrame(loop);
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(resize, 150);
+      }, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop(); else start();
+      });
+      start();
     })();
 
     // Scroll Reveal
@@ -1783,43 +1671,6 @@
         opt.classList.add('selected');
         document.getElementById('selected-profile').textContent = `PROFILE: ${opt.dataset.ver}`;
         document.getElementById('ver-detail').textContent = opt.dataset.desc;
-      });
-    });
-
-    // Interactive Radial Wheel Preview
-    (function () {
-      const nodes = Array.from(document.querySelectorAll('.rad-node'));
-      const ring = document.getElementById('radial-ring');
-      const label = document.getElementById('radial-active-label');
-      const stage = document.getElementById('radial-stage');
-      let idx = 0;
-      let rot = 0;
-
-      function updateRadial(newIdx, deltaDeg) {
-        idx = (newIdx + nodes.length) % nodes.length;
-        rot += deltaDeg;
-        nodes.forEach((n, i) => n.classList.toggle('active', i === idx));
-        ring.style.transform = `rotate(${rot}deg)`;
-        ring.querySelector('.radial-hex').style.transform = `rotate(${-rot}deg)`;
-        label.textContent = `SELECTED: ${nodes[idx].dataset.name}`;
-      }
-
-      nodes.forEach((n, i) => {
-        n.addEventListener('click', () => updateRadial(i, 45));
-      });
-
-      stage.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        const dir = e.deltaY > 0 ? 1 : -1;
-        updateRadial(idx + dir, dir * 45);
-      }, { passive: false });
-    })();
-
-    // Interactive Mini Mods Grid
-    document.querySelectorAll('.mini-mod-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const isOn = card.classList.toggle('on');
-        card.querySelector('small').textContent = isOn ? 'ENABLED' : 'DISABLED';
       });
     });
 
@@ -1949,6 +1800,158 @@
       });
 
       renderBench('all');
+    })();
+
+    // Live Marketplace & Online Players (backend Render)
+    (function () {
+      const API = 'https://minecraft-backend-feej.onrender.com';
+      const grid = document.getElementById('market-grid');
+      const note = document.getElementById('market-note');
+      const capeCount = document.getElementById('market-cape-count');
+      const onlineTargets = [
+        document.getElementById('nav-online-count'),
+        document.getElementById('hero-online-count'),
+        document.getElementById('market-online-count')
+      ].filter(Boolean);
+
+      function setOnline(value) {
+        const text = value === null || value === undefined ? '—' : String(value);
+        onlineTargets.forEach(el => { el.textContent = text; });
+      }
+
+      async function fetchJson(path, timeoutMs) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs || 9000);
+        try {
+          const res = await fetch(API + path, { signal: ctrl.signal, cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return await res.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function loadOnline() {
+        try {
+          const data = await fetchJson('/online', 7000);
+          if (data && data.ok) { setOnline(data.online || 0); return; }
+        } catch (e) {}
+        try {
+          const data = await fetchJson('/friends-health', 7000);
+          if (data && data.ok) { setOnline(data.online || 0); return; }
+        } catch (e) {}
+        setOnline(null);
+      }
+
+      function makeCard(cape, imgSrc) {
+        const card = document.createElement('article');
+        card.className = 'market-card';
+
+        const preview = document.createElement('div');
+        preview.className = 'market-cape';
+        if (imgSrc) {
+          const img = document.createElement('img');
+          img.src = imgSrc;
+          img.alt = 'Cape ' + (cape.name || '');
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.addEventListener('error', () => {
+            preview.classList.add('empty');
+            preview.textContent = 'Anteprima non disponibile';
+            img.remove();
+          });
+          preview.appendChild(img);
+        } else {
+          preview.classList.add('empty');
+          preview.textContent = 'Nessuna anteprima';
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'market-meta';
+        const name = document.createElement('strong');
+        name.textContent = cape.name || 'Cape';
+        const price = document.createElement('span');
+        price.className = 'market-price';
+        price.textContent = (cape.price === 0 ? 'FREE' : cape.price + ' coins');
+        meta.appendChild(name);
+        meta.appendChild(price);
+
+        const author = document.createElement('div');
+        author.className = 'market-author';
+        author.textContent = 'di ' + (cape.author || 'Noxil');
+
+        card.appendChild(preview);
+        card.appendChild(meta);
+        card.appendChild(author);
+        return card;
+      }
+
+      function renderListings(listings, useCapeEndpoint) {
+        grid.innerHTML = '';
+        const shown = listings.slice(0, 8);
+        if (!shown.length) {
+          grid.innerHTML = '<div class="market-card"><div class="market-cape empty">Il marketplace è ancora vuoto</div></div>';
+          if (capeCount) capeCount.textContent = '0';
+          return;
+        }
+        if (capeCount) capeCount.textContent = String(listings.length);
+        const fragment = document.createDocumentFragment();
+        shown.forEach(cape => {
+          let imgSrc = '';
+          if (useCapeEndpoint) {
+            imgSrc = API + '/market/cape/' + encodeURIComponent(cape.id);
+          } else if (cape.png) {
+            imgSrc = cape.png.startsWith('data:') ? cape.png : 'data:image/png;base64,' + cape.png;
+          }
+          fragment.appendChild(makeCard(cape, imgSrc));
+        });
+        grid.appendChild(fragment);
+      }
+
+      async function loadMarket() {
+        // Preferred lightweight endpoint (metadata only + lazy image endpoint).
+        try {
+          const data = await fetchJson('/market/listings', 10000);
+          if (data && data.ok && Array.isArray(data.listings)) {
+            renderListings(data.listings, true);
+            return;
+          }
+        } catch (e) {}
+        // Fallback for the currently deployed server version.
+        try {
+          const data = await fetchJson('/market/state/00000000000000000000000000000000', 15000);
+          if (data && data.ok && Array.isArray(data.listings)) {
+            renderListings(data.listings, false);
+            return;
+          }
+        } catch (e) {}
+        grid.innerHTML = '';
+        const errCard = document.createElement('div');
+        errCard.className = 'market-card';
+        const errBox = document.createElement('div');
+        errBox.className = 'market-cape empty';
+        errBox.textContent = 'Marketplace momentaneamente offline';
+        errCard.appendChild(errBox);
+        grid.appendChild(errCard);
+        if (note) note.textContent = 'Il server marketplace non è raggiungibile in questo momento. Riprova tra poco.';
+      }
+
+      loadOnline();
+      setInterval(() => { if (!document.hidden) loadOnline(); }, 45000);
+
+      // Lazy-load marketplace data only when the section is close to the viewport.
+      const section = document.getElementById('marketplace');
+      if (section && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some(en => en.isIntersecting)) {
+            io.disconnect();
+            loadMarket();
+          }
+        }, { rootMargin: '300px' });
+        io.observe(section);
+      } else {
+        loadMarket();
+      }
     })();
   </script>
 </body>
