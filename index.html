@@ -1154,86 +1154,60 @@
       border: 1px solid rgba(139, 92, 246, 0.16);
     }
     .market-cape.empty { color: var(--text-mute); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; padding: 0 14px; text-align: center; }
-    /* 3D Steve back preview with cape */
+    /* 3D Steve preview: textured with the real skin and rotatable by drag */
     .steve-scene {
       position: relative; width: 100%; height: 176px;
       display: grid; place-items: center; overflow: hidden;
-      perspective: 640px;
+      perspective: 700px; cursor: grab; touch-action: none; user-select: none;
+      -webkit-user-select: none;
     }
+    .steve-scene.grabbing { cursor: grabbing; }
     .steve {
-      position: relative; width: 108px; height: 146px;
+      position: relative; width: 80px; height: 150px;
       transform-style: preserve-3d;
-      transform: rotateX(-7deg) rotateY(24deg);
+      transform: rotateX(-6deg) rotateY(-22deg);
+      will-change: transform;
     }
     .box { position: absolute; transform-style: preserve-3d; width: var(--w); height: var(--h); }
-    .box i { position: absolute; left: 50%; top: 50%; display: block; }
+    .box i {
+      position: absolute; left: 50%; top: 50%; display: block;
+      background-image: url('assets/steve-skin.png');
+      background-size: 320px 320px; background-repeat: no-repeat;
+      image-rendering: pixelated; backface-visibility: hidden;
+    }
     .box .f-back {
       width: var(--w); height: var(--h);
       transform: translate(-50%, -50%) translateZ(calc(var(--d) / 2));
-      background: var(--back);
     }
     .box .f-front {
       width: var(--w); height: var(--h);
       transform: translate(-50%, -50%) rotateY(180deg) translateZ(calc(var(--d) / 2));
-      background: var(--front, var(--back));
     }
     .box .f-left {
       width: var(--d); height: var(--h);
       transform: translate(-50%, -50%) rotateY(-90deg) translateZ(calc(var(--w) / 2));
-      background: var(--side, var(--back));
     }
     .box .f-right {
       width: var(--d); height: var(--h);
       transform: translate(-50%, -50%) rotateY(90deg) translateZ(calc(var(--w) / 2));
-      background: var(--side, var(--back));
     }
     .box .f-top {
       width: var(--w); height: var(--d);
       transform: translate(-50%, -50%) rotateX(90deg) translateZ(calc(var(--h) / 2));
-      background: var(--top, var(--side, var(--back)));
     }
     .box .f-bottom {
       width: var(--w); height: var(--d);
       transform: translate(-50%, -50%) rotateX(-90deg) translateZ(calc(var(--h) / 2));
-      background: var(--side, var(--back));
     }
-    /* Minecraft Steve palette (back view) */
-    .s-head {
-      --w: 38px; --h: 38px; --d: 38px;
-      left: 50%; top: 2px; margin-left: -19px;
-      --back: linear-gradient(180deg, #4a2c1b 0%, #3b2214 58%, #2c180e 100%);
-      --side: linear-gradient(180deg, #3e2516, #29160c);
-      --top: #372013;
-    }
-    .s-torso {
-      --w: 40px; --h: 60px; --d: 24px;
-      left: 50%; top: 38px; margin-left: -20px;
-      --back: linear-gradient(180deg, #0bb3b3 0%, #009c9c 62%, #008383 100%);
-      --side: linear-gradient(180deg, #078f8f, #006f6f);
-      --top: #0ba4a4;
-    }
-    .s-arm {
-      --w: 14px; --h: 60px; --d: 20px;
-      top: 38px;
-      --back: linear-gradient(180deg, #0da6a6 0%, #009595 52%, #b07a55 52%, #9c6847 100%);
-      --side: linear-gradient(180deg, #0a8a8a 0%, #007a7a 52%, #966343 52%, #855639 100%);
-      --top: #0da6a6;
-    }
-    .s-arm.l { left: calc(50% - 34px); }
+    .s-head { --w: 40px; --h: 40px; --d: 40px; left: calc(50% - 20px); top: 0; }
+    .s-torso { --w: 40px; --h: 60px; --d: 20px; left: calc(50% - 20px); top: 40px; }
+    .s-arm { --w: 20px; --h: 60px; --d: 20px; top: 40px; }
+    .s-arm.l { left: calc(50% - 40px); }
     .s-arm.r { left: calc(50% + 20px); }
-    .s-leg-top {
-      --w: 18px; --h: 10px; --d: 22px;
-      top: 96px;
-      --back: linear-gradient(180deg, #38478f, #2c3872);
-      --side: #263163;
-    }
-    .s-leg-top.l { left: calc(50% - 20px); }
-    .s-leg-top.r { left: calc(50% + 2px); }
     .cape-wrap {
-      position: absolute; left: 50%; top: 40px;
-      width: 54px; height: 98px;
-      transform: translateX(-50%) translateZ(17px);
-      transform-style: preserve-3d;
+      position: absolute; left: 50%; top: 41px;
+      width: 48px; height: 92px;
+      transform: translateX(-50%) translateZ(12px);
       pointer-events: none;
     }
     .pp-cape {
@@ -1242,14 +1216,120 @@
       border-radius: 2px 2px 5px 5px;
       clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
       filter: drop-shadow(0 8px 10px rgba(0,0,0,0.55));
-      box-shadow: inset 0 0 0 1px rgba(196,181,253,0.28);
       background: rgba(26,13,52,0.6);
+      backface-visibility: hidden;
     }
     .pp-shadow {
       position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%);
       width: 86px; height: 14px; border-radius: 50%;
       background: radial-gradient(ellipse, rgba(139,92,246,0.28), transparent 70%);
     }
+    .steve-hint {
+      position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%);
+      font-size: 0.58rem; color: var(--text-mute); pointer-events: none; white-space: nowrap;
+    }
+    /* Account + Microsoft login */
+    .auth-btn { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .ms-logo { display: inline-grid; grid-template-columns: 7px 7px; gap: 1px; }
+    .ms-logo span { width: 7px; height: 7px; display: block; }
+    .ms-logo span:nth-child(1) { background: #f25022; }
+    .ms-logo span:nth-child(2) { background: #7fba00; }
+    .ms-logo span:nth-child(3) { background: #00a4ef; }
+    .ms-logo span:nth-child(4) { background: #ffb900; }
+    .account-chip {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      padding: 6px 11px 6px 7px; border-radius: 11px;
+      border: 1px solid rgba(139,92,246,0.45); background: rgba(139,92,246,0.14);
+      color: #fff; font-size: 0.8rem; font-weight: 600;
+    }
+    .account-chip:hover { border-color: var(--border-hover); background: rgba(139,92,246,0.24); }
+    .acc-avatar {
+      width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center;
+      background: linear-gradient(135deg,#8b5cf6,#a855f7); color: #fff; font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+    .acc-coins { color: #d8c8ff; font-size: 0.7rem; }
+    .market-account {
+      margin-top: 14px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 12px 16px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(139,92,246,0.16), rgba(26,13,52,0.7));
+      border: 1px solid rgba(139,92,246,0.36);
+    }
+    .market-account strong { color: #fff; }
+    .ma-uuid { color: var(--text-mute); font-size: 0.68rem; margin-left: 8px; }
+    .ma-wallet { margin-left: auto; color: #d8c8ff; font-size: 0.85rem; }
+    .ma-wallet strong { color: #fff; font-size: 1rem; }
+    .ma-logout, .auth-secondary {
+      cursor: pointer; padding: 7px 12px; border-radius: 9px; font-size: 0.75rem;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text);
+    }
+    .ma-logout:hover, .auth-secondary:hover { border-color: var(--border-hover); }
+    .market-actions { margin-top: 2px; }
+    .buy-btn {
+      width: 100%; cursor: pointer; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid rgba(139,92,246,0.45);
+      background: linear-gradient(135deg, rgba(139,92,246,0.85), rgba(168,85,247,0.85));
+      color: #fff; font-family: inherit; font-size: 0.76rem; font-weight: 700;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .buy-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(139,92,246,0.4); }
+    .buy-btn.owned { background: rgba(139,92,246,0.16); color: #d8c8ff; }
+    .buy-btn.equipped { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.4); color: #86efac; }
+    .buy-btn:disabled { opacity: 0.65; cursor: wait; transform: none; box-shadow: none; }
+    .auth-modal[hidden] { display: none; }
+    .auth-modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 18px; }
+    .auth-backdrop { position: absolute; inset: 0; background: rgba(4,2,10,0.82); backdrop-filter: blur(6px); }
+    .auth-dialog {
+      position: relative; width: min(440px, 100%); max-height: 90vh; overflow-y: auto;
+      padding: 24px; border-radius: 20px;
+      background: linear-gradient(165deg, rgba(28,17,50,0.99), rgba(11,7,20,0.99));
+      border: 1px solid rgba(139,92,246,0.4);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.75), 0 0 50px rgba(139,92,246,0.18);
+    }
+    .auth-close {
+      position: absolute; right: 14px; top: 14px; width: 28px; height: 28px; cursor: pointer;
+      border-radius: 8px; border: 1px solid var(--border); background: rgba(255,255,255,0.05);
+      color: var(--text-dim); font-size: 0.8rem;
+    }
+    .auth-dialog h3 { font-size: 1.05rem; color: #fff; margin-bottom: 10px; padding-right: 26px; }
+    .auth-dialog p { color: var(--text-dim); font-size: 0.8rem; margin-bottom: 12px; line-height: 1.65; }
+    .auth-dialog a { color: #c4b5fd; }
+    .auth-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      cursor: pointer; padding: 10px 15px; border-radius: 10px; border: 0;
+      background: linear-gradient(135deg, #8b5cf6, #a855f7); color: #fff;
+      font-family: inherit; font-size: 0.8rem; font-weight: 700; text-decoration: none;
+    }
+    .auth-primary:hover { box-shadow: 0 8px 24px rgba(139,92,246,0.45); }
+    .auth-code {
+      margin: 8px 0 14px; padding: 14px; border-radius: 12px; text-align: center;
+      font-size: 1.7rem; letter-spacing: 0.22em; font-weight: 700; color: #fff;
+      background: rgba(139,92,246,0.14); border: 1px dashed rgba(196,181,253,0.45);
+      user-select: all;
+    }
+    .auth-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 12px; }
+    .auth-status { font-size: 0.74rem !important; color: #c4b5fd !important; margin-bottom: 0 !important; }
+    .auth-status.error { color: #fca5a5 !important; }
+    .auth-downloads { display: grid; gap: 8px; margin-top: 6px; }
+    .auth-downloads a { display: flex; justify-content: space-between; align-items: center; }
+    .acc-summary {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 14px;
+      border-radius: 12px; background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.3);
+    }
+    .acc-summary .acc-avatar { width: 36px; height: 36px; font-size: 1.05rem; border-radius: 9px; }
+    .acc-summary strong { display: block; color: #fff; font-size: 0.95rem; }
+    .acc-summary small { color: var(--text-dim); font-size: 0.68rem; }
+    .acc-coins-big { margin-left: auto; color: #fff; font-size: 0.9rem; }
+    .toast {
+      position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px);
+      z-index: 300; padding: 11px 18px; border-radius: 12px;
+      background: rgba(24,14,42,0.97); border: 1px solid rgba(139,92,246,0.5);
+      color: #f4efff; font-size: 0.8rem; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease; box-shadow: 0 14px 40px rgba(0,0,0,0.6);
+      max-width: min(92vw, 480px); text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.error { border-color: rgba(248,113,113,0.55); }
     .market-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .market-meta strong { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .market-author { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-mute); }
@@ -1271,6 +1351,22 @@
     @media (max-width: 1000px) { .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 1000px) { .nav-online { display: none; } }
     @media (max-width: 600px) { .market-grid { grid-template-columns: 1fr; } }
+    /* Minecraft in-game pixel font (Monocraft) */
+    @font-face {
+      font-family: 'Minecraft';
+      src: url('assets/minecraft-font.ttf') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+    body, body * {
+      font-family: 'Minecraft', ui-monospace, monospace !important;
+      font-variant-ligatures: none;
+      letter-spacing: 0;
+    }
+    [hidden] { display: none !important; }
+    .brand-title { white-space: nowrap; font-size: 0.98rem; }
+    .nav-bar { gap: 12px; }
+    .auth-dialog { font-size: 0.9rem; }
   </style>
 </head>
 <body>
@@ -1297,7 +1393,8 @@
 
       <div class="nav-cta">
         <a href="#marketplace" class="nav-online" title="Giocatori online in questo momento"><span class="online-dot"></span><span id="nav-online-count">—</span> online</a>
-        <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer" class="btn-outline">Discord</a>
+        <button id="auth-btn" class="btn-outline auth-btn" type="button"><span class="ms-logo"><span></span><span></span><span></span><span></span></span> Accedi</button>
+        <button id="account-chip" class="account-chip" type="button" hidden><span class="acc-avatar" id="acc-avatar">?</span><span id="account-name">Player</span><span class="acc-coins" id="account-coins">0 coins</span></button>
         <a href="#download" class="btn-white">Download</a>
       </div>
     </div>
@@ -1544,6 +1641,12 @@
         <span><strong id="market-online-count">—</strong> players online &bull; <span id="market-cape-count">—</span> capes live</span>
       </div>
 
+      <div class="market-account" id="market-account" hidden>
+        <div><strong id="ma-name">Player</strong><span class="ma-uuid" id="ma-uuid"></span></div>
+        <div class="ma-wallet">&#9670; <strong id="ma-coins">0</strong> Noxil Coins</div>
+        <button class="ma-logout" id="ma-logout" type="button">Esci</button>
+      </div>
+
       <div class="market-grid" id="market-grid" style="margin-top:18px">
         <div class="market-skeleton"></div>
         <div class="market-skeleton"></div>
@@ -1652,6 +1755,55 @@
     <a href="#download">Download</a> &bull;
     <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
   </footer>
+
+  <div class="auth-modal" id="auth-modal" hidden>
+    <div class="auth-backdrop" id="auth-backdrop"></div>
+    <div class="auth-dialog" role="dialog" aria-modal="true" aria-label="Account Microsoft">
+      <button class="auth-close" id="auth-close" type="button" aria-label="Chiudi">&#10005;</button>
+
+      <div id="auth-step-start">
+        <h3>Accedi con Microsoft</h3>
+        <p>Usa lo stesso account Microsoft di Minecraft / Noxil Launcher. Il sito legge il tuo nome, UUID e i tuoi Noxil Coins.</p>
+        <button class="auth-primary" id="auth-start" type="button"><span class="ms-logo"><span></span><span></span><span></span><span></span></span> Accedi con Microsoft</button>
+        <p class="auth-status" id="auth-start-status"></p>
+      </div>
+
+      <div id="auth-step-code" hidden>
+        <h3>Inserisci questo codice</h3>
+        <p>Apri <a id="auth-link" href="https://www.microsoft.com/link" target="_blank" rel="noopener noreferrer">microsoft.com/link</a> e inserisci il codice:</p>
+        <div class="auth-code" id="auth-code">--------</div>
+        <div class="auth-actions">
+          <a class="auth-primary" id="auth-open" href="https://www.microsoft.com/link" target="_blank" rel="noopener noreferrer">Apri Microsoft</a>
+          <button class="auth-secondary" id="auth-copy" type="button">Copia codice</button>
+        </div>
+        <p class="auth-status" id="auth-status">In attesa dell'accesso...</p>
+      </div>
+
+      <div id="auth-step-account" hidden>
+        <h3>Il tuo account Noxil</h3>
+        <div class="acc-summary">
+          <span class="acc-avatar" id="acc-big-avatar">?</span>
+          <div><strong id="acc-big-name">Player</strong><small id="acc-big-uuid"></small></div>
+          <span class="acc-coins-big" id="acc-big-coins">0 coins</span>
+        </div>
+        <p>Sei collegato. Puoi comprare ed equipaggiare le cape direttamente dal marketplace e scaricare NoxilClient.</p>
+        <div class="auth-actions">
+          <a class="auth-primary" id="acc-download-win" href="https://github.com/NoxilClient/NoxilClientLauncher/releases/latest/download/Noxil-Client-Setup.exe" target="_blank" rel="noopener noreferrer">Scarica NoxilClient</a>
+          <button class="auth-secondary" id="acc-logout" type="button">Disconnetti</button>
+        </div>
+        <div class="auth-downloads">
+          <p style="margin:0;">Nel launcher accedi con lo stesso account Microsoft per usare le cape comprate qui.</p>
+        </div>
+      </div>
+
+      <div id="auth-step-error" hidden>
+        <h3>Accesso non riuscito</h3>
+        <p id="auth-error-msg">Errore sconosciuto.</p>
+        <button class="auth-primary" id="auth-retry" type="button">Riprova</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
 
   <script>
     // Lightweight Starfield Canvas (optimized: low DPR, fewer stars, pauses when hidden)
@@ -1902,7 +2054,7 @@
       renderBench('all');
     })();
 
-    // Live Marketplace & Online Players (backend Render)
+    // Live Marketplace, Microsoft login & Noxil Coins (backend Render)
     (function () {
       const API = 'https://minecraft-backend-feej.onrender.com';
       const grid = document.getElementById('market-grid');
@@ -1913,6 +2065,50 @@
         document.getElementById('hero-online-count'),
         document.getElementById('market-online-count')
       ].filter(Boolean);
+
+      const authBtn = document.getElementById('auth-btn');
+      const accountChip = document.getElementById('account-chip');
+      const accountName = document.getElementById('account-name');
+      const accountAvatar = document.getElementById('acc-avatar');
+      const accountCoinsTop = document.getElementById('account-coins');
+      const marketAccount = document.getElementById('market-account');
+      const maName = document.getElementById('ma-name');
+      const maUuid = document.getElementById('ma-uuid');
+      const maCoins = document.getElementById('ma-coins');
+      const modal = document.getElementById('auth-modal');
+      const steps = {
+        start: document.getElementById('auth-step-start'),
+        code: document.getElementById('auth-step-code'),
+        account: document.getElementById('auth-step-account'),
+        error: document.getElementById('auth-step-error')
+      };
+      const authCode = document.getElementById('auth-code');
+      const authLink = document.getElementById('auth-link');
+      const authOpen = document.getElementById('auth-open');
+      const authStatus = document.getElementById('auth-status');
+      const authStartStatus = document.getElementById('auth-start-status');
+      const authErrorMsg = document.getElementById('auth-error-msg');
+      const toastEl = document.getElementById('toast');
+
+      let account = null;
+      try {
+        const saved = JSON.parse(localStorage.getItem('noxil_account') || 'null');
+        if (saved && saved.uuid && saved.username) account = saved;
+      } catch (e) {}
+      let wallet = { coins: 0, owned: [], equipped: null, listings: [] };
+      let listings = [];
+      let useCapeEndpoint = false;
+      let pollTimer = null;
+      let toastTimer = null;
+
+      function showToast(msg, isError) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.toggle('error', Boolean(isError));
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3600);
+      }
 
       function setOnline(value) {
         const text = value === null || value === undefined ? '—' : String(value);
@@ -1931,6 +2127,27 @@
         }
       }
 
+      async function postJson(path, body, timeoutMs) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs || 12000);
+        try {
+          const res = await fetch(API + path, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body || {}),
+            signal: ctrl.signal,
+            cache: 'no-store'
+          });
+          let data = null;
+          try { data = await res.json(); } catch (e) {}
+          if (!res.ok && data && data.error) throw new Error(data.error);
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return data || {};
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       async function loadOnline() {
         try {
           const data = await fetchJson('/online', 7000);
@@ -1943,52 +2160,181 @@
         setOnline(null);
       }
 
+      function ownedSet() {
+        return new Set((wallet.owned || []).map(Number));
+      }
+
+      function updateAuthUI() {
+        const logged = Boolean(account);
+        if (authBtn) authBtn.hidden = logged;
+        if (accountChip) accountChip.hidden = !logged;
+        if (marketAccount) marketAccount.hidden = !logged;
+        if (logged) {
+          const initial = (account.username || '?').charAt(0).toUpperCase();
+          if (accountName) accountName.textContent = account.username;
+          if (accountAvatar) accountAvatar.textContent = initial;
+          if (accountCoinsTop) accountCoinsTop.textContent = (wallet.coins || 0) + ' coins';
+          if (maName) maName.textContent = account.username;
+          if (maUuid) maUuid.textContent = account.uuid;
+          if (maCoins) maCoins.textContent = String(wallet.coins || 0);
+          const bigName = document.getElementById('acc-big-name');
+          const bigAvatar = document.getElementById('acc-big-avatar');
+          const bigUuid = document.getElementById('acc-big-uuid');
+          const bigCoins = document.getElementById('acc-big-coins');
+          if (bigName) bigName.textContent = account.username;
+          if (bigAvatar) bigAvatar.textContent = initial;
+          if (bigUuid) bigUuid.textContent = account.uuid;
+          if (bigCoins) bigCoins.textContent = (wallet.coins || 0) + ' coins';
+        }
+      }
+
+      function refreshCardButtons() {
+        const owned = ownedSet();
+        grid.querySelectorAll('.market-card').forEach(card => {
+          const id = Number(card.dataset.capeId);
+          const price = Number(card.dataset.price || 0);
+          const btn = card.querySelector('.buy-btn');
+          if (!btn) return;
+          btn.disabled = false;
+          btn.classList.remove('owned', 'equipped');
+          if (!account) {
+            btn.textContent = 'Accedi per comprare';
+          } else {
+            const isOwned = owned.has(id) || card.dataset.authorUuid === account.uuid;
+            if (Number(wallet.equipped) === id) {
+              btn.textContent = 'Equipaggiata ✓ (clic per togliere)';
+              btn.classList.add('equipped');
+            } else if (isOwned) {
+              btn.textContent = 'Equipaggia';
+              btn.classList.add('owned');
+            } else {
+              btn.textContent = price === 0 ? 'Compra · Gratis' : 'Compra · ' + price + ' coins';
+            }
+          }
+        });
+      }
+
+      async function loadWallet() {
+        if (!account) return;
+        try {
+          const data = await fetchJson('/market/state/' + encodeURIComponent(account.uuid), 15000);
+          if (data && data.ok) {
+            wallet.coins = Number(data.coins) || 0;
+            wallet.owned = Array.isArray(data.owned) ? data.owned : [];
+            wallet.equipped = data.equipped || null;
+            wallet.listings = Array.isArray(data.listings) ? data.listings : [];
+          }
+        } catch (e) {
+          showToast('Non riesco a caricare il portafoglio. Riprova.', true);
+        }
+        updateAuthUI();
+        refreshCardButtons();
+      }
+
+      // ---------- 3D Steve preview ----------
+      const SKIN_UV = {
+        head:  { back:[24,8], front:[8,8], left:[16,8], right:[0,8], top:[8,0], bottom:[16,0] },
+        torso: { back:[32,20], front:[20,20], left:[28,20], right:[16,20], top:[20,16], bottom:[28,16] },
+        'arm-l': { back:[44,52], front:[36,52], left:[40,52], right:[32,52], top:[44,48], bottom:[48,48] },
+        'arm-r': { back:[52,20], front:[44,20], left:[48,20], right:[40,20], top:[44,16], bottom:[48,16] }
+      };
+      const SKIN_SCALE = 5;
+
+      function addBox(steve, cls, uvKey) {
+        const box = document.createElement('div');
+        box.className = 'box ' + cls;
+        const uv = SKIN_UV[uvKey];
+        ['back', 'front', 'left', 'right', 'top', 'bottom'].forEach(faceName => {
+          const face = document.createElement('i');
+          face.className = 'f-' + faceName;
+          const pos = uv[faceName];
+          face.style.backgroundPosition = (-pos[0] * SKIN_SCALE) + 'px ' + (-pos[1] * SKIN_SCALE) + 'px';
+          box.appendChild(face);
+        });
+        steve.appendChild(box);
+      }
+
+      function buildSteve(stage, imgSrc) {
+        const steve = document.createElement('div');
+        steve.className = 'steve player';
+        addBox(steve, 's-head', 'head');
+        addBox(steve, 's-torso', 'torso');
+        addBox(steve, 's-arm l', 'arm-l');
+        addBox(steve, 's-arm r', 'arm-r');
+
+        const capeWrap = document.createElement('div');
+        capeWrap.className = 'cape-wrap';
+        const img = document.createElement('img');
+        img.className = 'pp-cape';
+        img.src = imgSrc;
+        img.alt = 'Cape sulla schiena di Steve';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.draggable = false;
+        capeWrap.appendChild(img);
+        steve.appendChild(capeWrap);
+
+        // Drag to rotate in real 3D (works with mouse, touch and pen)
+        let rotX = -6, rotY = -22, dragging = false, lastX = 0, lastY = 0;
+        const applyRot = () => {
+          steve.style.transform = 'rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
+        };
+        stage.addEventListener('pointerdown', e => {
+          dragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          stage.classList.add('grabbing');
+          try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+          e.preventDefault();
+        });
+        stage.addEventListener('pointermove', e => {
+          if (!dragging) return;
+          rotY += (e.clientX - lastX) * 0.85;
+          rotX -= (e.clientY - lastY) * 0.5;
+          rotX = Math.max(-32, Math.min(28, rotX));
+          lastX = e.clientX;
+          lastY = e.clientY;
+          applyRot();
+        });
+        const stopDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          stage.classList.remove('grabbing');
+        };
+        stage.addEventListener('pointerup', stopDrag);
+        stage.addEventListener('pointercancel', stopDrag);
+        stage.addEventListener('lostpointercapture', stopDrag);
+        applyRot();
+
+        const shadow = document.createElement('span');
+        shadow.className = 'pp-shadow';
+        const hint = document.createElement('span');
+        hint.className = 'steve-hint';
+        hint.textContent = 'trascina per ruotare';
+        stage.appendChild(shadow);
+        stage.appendChild(steve);
+        stage.appendChild(hint);
+      }
+
       function makeCard(cape, imgSrc) {
         const card = document.createElement('article');
         card.className = 'market-card';
+        card.dataset.capeId = String(cape.id);
+        card.dataset.price = String(cape.price || 0);
+        card.dataset.authorUuid = String(cape.authorUuid || '');
 
         const preview = document.createElement('div');
         preview.className = 'market-cape';
         if (imgSrc) {
           const stage = document.createElement('div');
           stage.className = 'steve-scene';
-          const steve = document.createElement('div');
-          steve.className = 'steve player';
-          const addBox = (cls, faces) => {
-            const box = document.createElement('div');
-            box.className = 'box ' + cls;
-            faces.forEach(f => {
-              const face = document.createElement('i');
-              face.className = 'f-' + f;
-              box.appendChild(face);
-            });
-            steve.appendChild(box);
-          };
-          addBox('s-head', ['back', 'front', 'left', 'right', 'top', 'bottom']);
-          addBox('s-torso', ['back', 'front', 'left', 'right', 'top', 'bottom']);
-          addBox('s-arm l', ['back', 'front', 'left', 'right', 'top', 'bottom']);
-          addBox('s-arm r', ['back', 'front', 'left', 'right', 'top', 'bottom']);
-          addBox('s-leg-top l', ['back', 'front', 'left', 'right', 'top', 'bottom']);
-          addBox('s-leg-top r', ['back', 'front', 'left', 'right', 'top', 'bottom']);
-          const capeWrap = document.createElement('div');
-          capeWrap.className = 'cape-wrap';
-          const img = document.createElement('img');
-          img.className = 'pp-cape';
-          img.src = imgSrc;
-          img.alt = 'Cape ' + (cape.name || '') + ' sulla schiena di Steve';
-          img.loading = 'lazy';
-          img.decoding = 'async';
+          buildSteve(stage, imgSrc);
+          const img = stage.querySelector('.pp-cape');
           img.addEventListener('error', () => {
-            steve.remove();
+            stage.remove();
             preview.classList.add('empty');
             preview.textContent = 'Anteprima non disponibile';
           });
-          capeWrap.appendChild(img);
-          steve.appendChild(capeWrap);
-          const shadow = document.createElement('span');
-          shadow.className = 'pp-shadow';
-          stage.appendChild(shadow);
-          stage.appendChild(steve);
           preview.appendChild(stage);
         } else {
           preview.classList.add('empty');
@@ -2009,21 +2355,65 @@
         author.className = 'market-author';
         author.textContent = 'di ' + (cape.author || 'Noxil');
 
+        const actions = document.createElement('div');
+        actions.className = 'market-actions';
+        const buyBtn = document.createElement('button');
+        buyBtn.type = 'button';
+        buyBtn.className = 'buy-btn';
+        buyBtn.textContent = 'Accedi per comprare';
+        buyBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          onCardAction(cape, buyBtn);
+        });
+        actions.appendChild(buyBtn);
+
         card.appendChild(preview);
         card.appendChild(meta);
         card.appendChild(author);
+        card.appendChild(actions);
         return card;
       }
 
-      function renderListings(listings, useCapeEndpoint) {
+      async function onCardAction(cape, btn) {
+        if (!account) { openModal('start'); return; }
+        const id = Number(cape.id);
+        const owned = ownedSet();
+        const isOwned = owned.has(id) || String(cape.authorUuid || '') === account.uuid;
+        btn.disabled = true;
+        try {
+          if (Number(wallet.equipped) === id) {
+            const res = await postJson('/market/equip', { uuid: account.uuid, capeId: 0 });
+            if (!res.ok) throw new Error(res.error || 'Equipaggiamento non riuscito');
+            wallet.equipped = null;
+            showToast('Cape tolta.');
+          } else if (isOwned) {
+            const res = await postJson('/market/equip', { uuid: account.uuid, capeId: id });
+            if (!res.ok) throw new Error(res.error || 'Equipaggiamento non riuscito');
+            wallet.equipped = id;
+            showToast('Cape equipaggiata!');
+          } else {
+            const res = await postJson('/market/buy', { uuid: account.uuid, capeId: id });
+            if (!res.ok) throw new Error(res.error || 'Acquisto non riuscito');
+            showToast('Cape comprata! Ora puoi equipaggiarla.');
+            await loadWallet();
+          }
+        } catch (err) {
+          showToast(err.message || 'Operazione non riuscita.', true);
+        }
+        await loadWallet();
+      }
+
+      function renderListings(list, fromEndpoint) {
+        listings = list;
+        useCapeEndpoint = fromEndpoint;
         grid.innerHTML = '';
-        const shown = listings.slice(0, 8);
+        const shown = list.slice(0, 12);
         if (!shown.length) {
           grid.innerHTML = '<div class="market-card"><div class="market-cape empty">Il marketplace è ancora vuoto</div></div>';
           if (capeCount) capeCount.textContent = '0';
           return;
         }
-        if (capeCount) capeCount.textContent = String(listings.length);
+        if (capeCount) capeCount.textContent = String(list.length);
         const fragment = document.createDocumentFragment();
         shown.forEach(cape => {
           let imgSrc = '';
@@ -2035,10 +2425,10 @@
           fragment.appendChild(makeCard(cape, imgSrc));
         });
         grid.appendChild(fragment);
+        refreshCardButtons();
       }
 
       async function loadMarket() {
-        // Preferred lightweight endpoint (metadata only + lazy image endpoint).
         try {
           const data = await fetchJson('/market/listings', 10000);
           if (data && data.ok && Array.isArray(data.listings)) {
@@ -2046,7 +2436,6 @@
             return;
           }
         } catch (e) {}
-        // Fallback for the currently deployed server version.
         try {
           const data = await fetchJson('/market/state/00000000000000000000000000000000', 15000);
           if (data && data.ok && Array.isArray(data.listings)) {
@@ -2065,10 +2454,122 @@
         if (note) note.textContent = 'Il server marketplace non è raggiungibile in questo momento. Riprova tra poco.';
       }
 
+      // ---------- Microsoft device-code login modal ----------
+      function showStep(name) {
+        Object.entries(steps).forEach(([key, el]) => { if (el) el.hidden = key !== name; });
+        if (authStartStatus) { authStartStatus.textContent = ''; authStartStatus.classList.remove('error'); }
+      }
+
+      function stopPolling() {
+        if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
+      }
+
+      function openModal(step) {
+        modal.hidden = false;
+        if (step === 'account' && account) { showStep('account'); updateAuthUI(); loadWallet(); }
+        else if (step !== 'code') showStep(step || 'start');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        stopPolling();
+        document.body.style.overflow = '';
+      }
+
+      async function startLogin() {
+        showStep('start');
+        if (authStartStatus) { authStartStatus.textContent = 'Contatto Microsoft...'; authStartStatus.classList.remove('error'); }
+        try {
+          const data = await postJson('/auth/device/start', {}, 20000);
+          if (!data.ok) throw new Error(data.error || 'Microsoft non ha risposto.');
+          authCode.textContent = String(data.userCode || '').replace(/(.{4})(?=.)/g, '$1 ');
+          const uri = data.verificationUri || 'https://www.microsoft.com/link';
+          authLink.href = uri;
+          authOpen.href = uri;
+          if (authStatus) { authStatus.textContent = 'In attesa dell\'accesso...'; authStatus.classList.remove('error'); }
+          showStep('code');
+          schedulePoll(data.deviceCode, (Number(data.interval) || 5) * 1000);
+        } catch (err) {
+          authErrorMsg.textContent = err.message || 'Impossibile avviare l\'accesso.';
+          showStep('error');
+        }
+      }
+
+      function schedulePoll(deviceCode, delay) {
+        stopPolling();
+        pollTimer = setTimeout(() => pollLogin(deviceCode), Math.max(3000, delay));
+      }
+
+      async function pollLogin(deviceCode) {
+        if (modal.hidden) return;
+        try {
+          const data = await postJson('/auth/device/poll', { deviceCode }, 20000);
+          if (data.ok && data.profile) {
+            account = {
+              uuid: String(data.profile.uuid || '').toLowerCase(),
+              username: data.profile.username || 'Player',
+              skinUrl: data.profile.skinUrl || ''
+            };
+            try { localStorage.setItem('noxil_account', JSON.stringify(account)); } catch (e) {}
+            pollTimer = null;
+            wallet = { coins: 0, owned: [], equipped: null, listings: [] };
+            updateAuthUI();
+            closeModal();
+            showToast('Accesso riuscito. Ciao ' + account.username + '!');
+            await loadWallet();
+            return;
+          }
+          if (data.pending) {
+            schedulePoll(deviceCode, 5000);
+            return;
+          }
+          throw new Error(data.error || 'Accesso non riuscito.');
+        } catch (err) {
+          if ((err.message || '').includes('Codice non valido') || (err.message || '').includes('scaduto')) {
+            authErrorMsg.textContent = err.message;
+            showStep('error');
+          } else {
+            schedulePoll(deviceCode, 5000);
+          }
+        }
+      }
+
+      function logout() {
+        account = null;
+        wallet = { coins: 0, owned: [], equipped: null, listings: [] };
+        try { localStorage.removeItem('noxil_account'); } catch (e) {}
+        stopPolling();
+        closeModal();
+        updateAuthUI();
+        refreshCardButtons();
+        showToast('Disconnesso.');
+      }
+
+      if (authBtn) authBtn.addEventListener('click', () => openModal('start'));
+      if (accountChip) accountChip.addEventListener('click', () => openModal('account'));
+      document.getElementById('auth-close').addEventListener('click', closeModal);
+      document.getElementById('auth-backdrop').addEventListener('click', closeModal);
+      document.getElementById('auth-start').addEventListener('click', startLogin);
+      document.getElementById('auth-retry').addEventListener('click', startLogin);
+      document.getElementById('ma-logout').addEventListener('click', logout);
+      const accLogout = document.getElementById('acc-logout');
+      if (accLogout) accLogout.addEventListener('click', logout);
+      document.getElementById('auth-copy').addEventListener('click', () => {
+        const code = authCode.textContent.replace(/\s+/g, '');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(() => showToast('Codice copiato.'), () => showToast('Copia il codice a mano.', true));
+        } else {
+          showToast('Copia il codice a mano.', true);
+        }
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+      updateAuthUI();
+      if (account) loadWallet();
       loadOnline();
       setInterval(() => { if (!document.hidden) loadOnline(); }, 20000);
 
-      // Lazy-load marketplace data only when the section is close to the viewport.
       const section = document.getElementById('marketplace');
       if (section && 'IntersectionObserver' in window) {
         const io = new IntersectionObserver((entries) => {
