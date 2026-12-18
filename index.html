@@ -9,7 +9,8 @@
   <meta property="og:site_name" content="noxilclient.github.io" />
   <link rel="canonical" href="https://noxilclient.github.io/" />
 
-  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="alternate icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,7 +22,7 @@
       --surface-strong: rgba(32, 20, 52, 0.92);
       --border: rgba(196, 181, 253, 0.16);
       --border-hover: rgba(196, 181, 253, 0.5);
-      --text: #ffffff;
+      --text: #f4efff;
       --text-dim: #a1a1aa;
       --text-mute: #6b7280;
       --emerald: #a78bfa;
@@ -263,7 +264,7 @@
     }
 
     .hero h1 .muted-grad {
-      background: linear-gradient(180deg, #ffffff 8%, #a78bfa 100%);
+      background: linear-gradient(180deg, #ede9fe 8%, #8b5cf6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -385,7 +386,7 @@
       border-radius: 999px;
       background: rgba(139, 92, 246, 0.14);
       border: 1px solid rgba(139, 92, 246, 0.35);
-      color: var(--sky);
+      color: #c4b5fd;
     }
 
     .version-selector {
@@ -410,8 +411,8 @@
 
     .ver-option:hover,
     .ver-option.selected {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.38);
+      background: rgba(139, 92, 246, 0.14);
+      border-color: rgba(167, 139, 250, 0.55);
       transform: translateX(2px);
     }
 
@@ -486,8 +487,10 @@
       gap: 12px;
       padding: 12px 14px;
       border-radius: 14px;
-      background: #ffffff;
-      color: #030305;
+      background: linear-gradient(135deg, #6d28d9, #a855f7);
+      border: 1px solid rgba(196, 181, 253, 0.4);
+      color: #ffffff;
+      box-shadow: 0 12px 30px rgba(109, 40, 217, 0.35);
     }
 
     .lp-launch-bar span {
@@ -499,8 +502,9 @@
     .lp-launch-bar a {
       padding: 8px 16px;
       border-radius: 9px;
-      background: #030305;
-      color: #ffffff;
+      background: rgba(12, 7, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f4efff;
       font-size: 0.8rem;
       font-weight: 700;
       text-decoration: none;
@@ -602,8 +606,9 @@
     }
 
     .card-kicker.highlight {
-      background: #ffffff;
-      color: #030305;
+      background: rgba(139, 92, 246, 0.24);
+      color: #e9d5ff;
+      border: 1px solid rgba(167, 139, 250, 0.5);
     }
 
     .card-kicker.emerald {
@@ -724,7 +729,7 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: #ffffff;
+      background: #ede9fe;
       transition: transform 0.2s ease;
     }
 
@@ -757,7 +762,7 @@
     }
 
     .news-card.featured {
-      border-color: rgba(255, 255, 255, 0.24);
+      border-color: rgba(167, 139, 250, 0.35);
       background: linear-gradient(145deg, rgba(30, 19, 48, 0.9), rgba(14, 9, 24, 0.95));
     }
 
@@ -775,8 +780,8 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: #ffffff;
-      color: #030305;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #ffffff;
       text-transform: uppercase;
     }
 
@@ -870,9 +875,9 @@
 
     .bench-filter-btn.active,
     .bench-filter-btn:hover {
-      background: #ffffff;
-      color: #030305;
-      border-color: #ffffff;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #ffffff;
+      border-color: rgba(196, 181, 253, 0.7);
       font-weight: 700;
     }
 
@@ -900,8 +905,8 @@
     }
 
     .b-row.top-noxil {
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
-      border: 1.5px solid #ffffff;
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.3), rgba(139, 92, 246, 0.05));
+      border: 1.5px solid rgba(167, 139, 250, 0.65);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
@@ -960,8 +965,9 @@
     }
 
     .b-badge.gold {
-      background: #ffffff;
-      color: #030305;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #ffffff;
+      border: 1px solid rgba(196, 181, 253, 0.5);
     }
 
     .b-desc {
@@ -981,16 +987,16 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.35);
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.75), rgba(167, 139, 250, 0.85));
       transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .b-row.rival .b-fill {
-      background: linear-gradient(90deg, rgba(139, 92, 246, 0.65), rgba(255, 255, 255, 0.75));
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.55), rgba(196, 181, 253, 0.7));
     }
 
     .b-row.top-noxil .b-fill {
-      background: linear-gradient(90deg, #a855f7, #ffffff);
+      background: linear-gradient(90deg, #7c3aed, #c4b5fd);
     }
 
     .b-fps {
@@ -1140,14 +1146,58 @@
     }
     .market-card:hover { transform: translateY(-3px); border-color: var(--border-hover); }
     .market-cape {
-      height: 150px; border-radius: 14px; padding: 12px;
+      height: 186px; border-radius: 14px; padding: 12px;
       background:
-        linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(15, 10, 26, 0.85)),
-        repeating-conic-gradient(rgba(255,255,255,0.035) 0% 25%, transparent 0% 50%) 0 0 / 18px 18px;
+        radial-gradient(circle at 50% 42%, rgba(139, 92, 246, 0.22), transparent 65%),
+        linear-gradient(160deg, rgba(30, 19, 52, 0.9), rgba(12, 8, 22, 0.96));
       display: grid; place-items: center; overflow: hidden;
+      border: 1px solid rgba(139, 92, 246, 0.16);
     }
-    .market-cape img { max-width: 100%; max-height: 126px; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.5)); }
-    .market-cape.empty { color: var(--text-mute); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; }
+    .market-cape.empty { color: var(--text-mute); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; padding: 0 14px; text-align: center; }
+    .player { position: relative; width: 100px; height: 162px; }
+    .pp-head {
+      position: absolute; left: 50%; top: 2px; transform: translateX(-50%);
+      width: 30px; height: 30px; border-radius: 6px;
+      background: linear-gradient(160deg, #4c1d95, #2a1458);
+      box-shadow: inset 0 -4px 7px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(196,181,253,0.3);
+    }
+    .pp-head::after {
+      content: ""; position: absolute; inset: 0; border-radius: 6px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), transparent 55%);
+    }
+    .pp-torso {
+      position: absolute; left: 50%; top: 35px; transform: translateX(-50%);
+      width: 38px; height: 52px; border-radius: 7px;
+      background: linear-gradient(160deg, #3b1d75, #1b0e34);
+      box-shadow: inset 0 0 0 1px rgba(196,181,253,0.18);
+    }
+    .pp-arm {
+      position: absolute; top: 37px; width: 12px; height: 49px; border-radius: 6px;
+      background: linear-gradient(160deg, #3b1d75, #1b0e34);
+      box-shadow: inset 0 0 0 1px rgba(196,181,253,0.1);
+    }
+    .pp-arm.l { left: calc(50% - 34px); }
+    .pp-arm.r { right: calc(50% - 34px); }
+    .pp-leg {
+      position: absolute; top: 90px; width: 17px; height: 58px; border-radius: 6px;
+      background: linear-gradient(160deg, #2c1559, #160b2a);
+      box-shadow: inset 0 0 0 1px rgba(196,181,253,0.08);
+    }
+    .pp-leg.l { left: calc(50% - 19px); }
+    .pp-leg.r { right: calc(50% - 19px); }
+    .pp-cape {
+      position: absolute; left: 50%; top: 37px; transform: translateX(-50%);
+      width: 64px; height: 96px; object-fit: cover; object-position: center;
+      z-index: 3; border-radius: 3px 3px 6px 6px;
+      clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,0.58));
+      border: 1px solid rgba(196,181,253,0.25);
+    }
+    .pp-shadow {
+      position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+      width: 74px; height: 12px; border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(139,92,246,0.3), transparent 70%);
+    }
     .market-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .market-meta strong { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .market-author { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-mute); }
@@ -1158,7 +1208,7 @@
       color: #d8c8ff; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700;
     }
     .market-skeleton {
-      height: 222px; border-radius: 20px;
+      height: 258px; border-radius: 20px;
       background: linear-gradient(100deg, rgba(255,255,255,0.03) 20%, rgba(139,92,246,0.10) 40%, rgba(255,255,255,0.03) 60%);
       background-size: 200% 100%; animation: shimmer 1.4s linear infinite;
       border: 1px solid var(--border);
@@ -1180,7 +1230,7 @@
     <div class="nav-bar">
       <a href="#top" class="brand" aria-label="Noxil Client Home">
         <span class="brand-mark">
-          <img src="assets/logo.png" alt="Noxil Client logo" />
+          <img src="assets/logo.svg" alt="Noxil Client logo" />
         </span>
         <span class="brand-title">Noxil <span>Client</span></span>
       </a>
@@ -1260,10 +1310,7 @@
       <div class="launcher-preview">
         <div class="lp-header">
           <div class="lp-title">
-            <svg width="18" height="18" viewBox="0 0 36 36" fill="none">
-              <circle cx="18" cy="18" r="7.5" fill="#ffffff"/>
-              <ellipse cx="18" cy="18" rx="14" ry="3.8" transform="rotate(-22 18 18)" stroke="#a855f7" stroke-width="2"/>
-            </svg>
+            <img src="assets/logo.svg" alt="" width="22" height="22" />
             <span>NOXIL ORIGINAL LAUNCHER</span>
           </div>
           <span class="lp-badge">CUSTOM ENGINE</span>
@@ -1381,16 +1428,16 @@
           <h2 class="section-title">Everything Built Into Noxil</h2>
         </div>
         <p class="section-note">
-          No bloated third-party base—every system is designed for clean performance, safety, and effortless multiplayer.
+          Every system is designed for clean performance, safety, and effortless multiplayer.
         </p>
       </div>
 
       <div class="bento-grid">
         <div class="bento-card col-7">
           <span class="card-kicker highlight">ORIGINAL LAUNCHER</span>
-          <h3>Designed From Zero — Zero Horizon Base</h3>
+          <h3>One Clean Home for Every Noxil Build</h3>
           <p>
-            We completely dropped Horizon to build our own super original, great-looking launcher from the ground up. Expect a clean interface, smooth controls, and zero generic copy-paste feel.
+            Switch between 26.3 Fabric, 1.21.11 and 1.8.9 in one click. Manage instances, mods and updates from a launcher made only for Noxil Client, with smooth controls and fast startup.
           </p>
         </div>
 
@@ -1464,7 +1511,7 @@
           <h2 class="section-title">Development News</h2>
         </div>
         <p class="section-note">
-          All updates on dropping Horizon, completed client versions, the new launcher, mod antivirus, crash fixes, and free server hosting.
+          All updates on completed client versions, the new launcher, mod antivirus, crash fixes, and free server hosting.
         </p>
       </div>
 
@@ -1474,9 +1521,9 @@
             <span class="news-pill">MAJOR UPDATE</span>
             <span class="news-pill alt">LAUNCHER &amp; VERSIONS</span>
           </div>
-          <h3>Dropping Horizon, All 3 Versions Finished &amp; Our Brand-New Original Launcher</h3>
+          <h3>All 3 Versions Finished &amp; Our Brand-New Original Launcher</h3>
           <p>
-            We’ve decided to stop using Horizon as our base—building and maintaining anything on top of it is practically impossible for me due to its complexity and constant friction. Moving forward on a clean foundation allowed us to finish all three client versions while programming a super original, great-looking launcher from scratch.
+            We moved to a clean foundation built only for Noxil Client. This let us finish all three client versions while programming a super original, great-looking launcher from scratch.
           </p>
           <div class="news-subgrid">
             <div class="news-subbox">
@@ -1689,9 +1736,10 @@
           rowCls: 'top-noxil',
           closest: true,
           desc: 'Custom engine • Low overhead & high frame stability',
-          icon: `<svg width="24" height="24" viewBox="0 0 36 36" fill="none">
-            <circle cx="18" cy="18" r="8" fill="#ffffff"/>
-            <ellipse cx="18" cy="18" rx="14.5" ry="4" transform="rotate(-20 18 18)" stroke="#a855f7" stroke-width="2"/>
+          icon: `<svg width="26" height="26" viewBox="0 0 36 36" fill="none">
+            <polygon points="18,4 32,18 18,32 4,18" fill="#8b5cf6" stroke="#c4b5fd" stroke-width="1.6" stroke-linejoin="round"/>
+            <polygon points="18,11 25,18 18,25 11,18" fill="#1a0d34"/>
+            <circle cx="18" cy="18" r="2.4" fill="#ffffff"/>
           </svg>`
         },
         {
@@ -1850,17 +1898,26 @@
         const preview = document.createElement('div');
         preview.className = 'market-cape';
         if (imgSrc) {
+          const player = document.createElement('div');
+          player.className = 'player';
+          ['pp-shadow', 'pp-leg l', 'pp-leg r', 'pp-arm l', 'pp-arm r', 'pp-torso', 'pp-head'].forEach(cls => {
+            const part = document.createElement('span');
+            part.className = cls;
+            player.appendChild(part);
+          });
           const img = document.createElement('img');
+          img.className = 'pp-cape';
           img.src = imgSrc;
-          img.alt = 'Cape ' + (cape.name || '');
+          img.alt = 'Cape ' + (cape.name || '') + ' su un player';
           img.loading = 'lazy';
           img.decoding = 'async';
           img.addEventListener('error', () => {
+            player.remove();
             preview.classList.add('empty');
             preview.textContent = 'Anteprima non disponibile';
-            img.remove();
           });
-          preview.appendChild(img);
+          player.appendChild(img);
+          preview.appendChild(player);
         } else {
           preview.classList.add('empty');
           preview.textContent = 'Nessuna anteprima';
@@ -1937,7 +1994,7 @@
       }
 
       loadOnline();
-      setInterval(() => { if (!document.hidden) loadOnline(); }, 45000);
+      setInterval(() => { if (!document.hidden) loadOnline(); }, 20000);
 
       // Lazy-load marketplace data only when the section is close to the viewport.
       const section = document.getElementById('marketplace');
