@@ -13,7 +13,7 @@
   <link rel="alternate icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -41,7 +41,7 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Poppins', sans-serif;
       background-color: var(--bg);
       background-image:
         radial-gradient(ellipse 80% 55% at 50% -12%, rgba(139, 92, 246, 0.26), transparent 65%),
@@ -1351,17 +1351,74 @@
     @media (max-width: 1000px) { .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 1000px) { .nav-online { display: none; } }
     @media (max-width: 600px) { .market-grid { grid-template-columns: 1fr; } }
-    /* Minecraft in-game pixel font (Monocraft) */
-    @font-face {
-      font-family: 'Minecraft';
-      src: url('assets/minecraft-font.ttf') format('truetype');
-      font-weight: 400;
-      font-display: swap;
-    }
+    /* Poppins Bold across the whole site */
     body, body * {
-      font-family: 'Minecraft', ui-monospace, monospace !important;
+      font-family: 'Poppins', sans-serif !important;
+      font-weight: 700 !important;
       font-variant-ligatures: none;
-      letter-spacing: 0;
+    }
+    /* Admin dashboard */
+    .admin-modal[hidden] { display: none; }
+    .admin-modal { position: fixed; inset: 0; z-index: 210; display: grid; place-items: center; padding: 18px; }
+    .admin-dialog {
+      position: relative; width: min(920px, 100%); max-height: 90vh; overflow-y: auto;
+      padding: 24px; border-radius: 20px;
+      background: linear-gradient(165deg, rgba(28,17,50,0.99), rgba(11,7,20,0.99));
+      border: 1px solid rgba(139,92,246,0.4);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.75), 0 0 50px rgba(139,92,246,0.18);
+    }
+    .admin-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-right: 38px; }
+    .admin-head h3 { font-size: 1.15rem; color: #fff; }
+    .admin-sub { color: var(--text-dim); font-size: 0.76rem; }
+    .admin-sub strong { color: #d8c8ff; }
+    .admin-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .admin-stat { padding: 12px 14px; border-radius: 12px; background: rgba(139,92,246,0.10); border: 1px solid rgba(139,92,246,0.28); }
+    .admin-stat span { display: block; font-size: 0.64rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+    .admin-stat strong { display: block; font-size: 1.25rem; color: #fff; margin-top: 2px; }
+    .admin-panel { padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); margin-bottom: 16px; }
+    .admin-panel h4 { font-size: 0.88rem; color: #fff; margin-bottom: 4px; }
+    .admin-panel p { font-size: 0.72rem; color: var(--text-dim); margin-bottom: 10px; }
+    .admin-giveall { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .admin-input {
+      width: 130px; padding: 9px 11px; border-radius: 10px;
+      background: rgba(12,7,24,0.8); border: 1px solid var(--border); color: #fff;
+      font-family: inherit; font-size: 0.8rem;
+    }
+    .admin-input:focus { outline: none; border-color: #a78bfa; box-shadow: 0 0 0 2px rgba(139,92,246,0.25); }
+    .admin-input::placeholder { color: var(--text-mute); }
+    .admin-search { width: 100%; margin-bottom: 10px; }
+    .admin-table { width: 100%; border-collapse: collapse; }
+    .admin-table th {
+      text-align: left; font-size: 0.64rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-mute); padding: 8px 10px; border-bottom: 1px solid var(--border);
+    }
+    .admin-table td { padding: 9px 10px; border-bottom: 1px solid rgba(196,181,253,0.08); font-size: 0.8rem; vertical-align: middle; }
+    .admin-table tr:last-child td { border-bottom: 0; }
+    .admin-user { display: flex; align-items: center; gap: 9px; }
+    .admin-user .acc-avatar { width: 26px; height: 26px; border-radius: 7px; font-size: 0.75rem; flex-shrink: 0; }
+    .admin-user small { display: block; color: var(--text-mute); font-size: 0.6rem; }
+    .admin-coins { color: #d8c8ff; }
+    .admin-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+    .admin-chip {
+      cursor: pointer; padding: 5px 9px; border-radius: 8px; font-family: inherit; font-size: 0.68rem;
+      border: 1px solid rgba(139,92,246,0.4); background: rgba(139,92,246,0.14); color: #e9d5ff;
+    }
+    .admin-chip:hover { background: rgba(139,92,246,0.28); }
+    .admin-chip:disabled { opacity: 0.55; cursor: wait; }
+    .admin-row-input {
+      width: 82px; padding: 6px 8px; border-radius: 8px; background: rgba(12,7,24,0.8);
+      border: 1px solid var(--border); color: #fff; font-family: inherit; font-size: 0.7rem;
+    }
+    .admin-list { display: flex; flex-direction: column; gap: 6px; max-height: 160px; overflow-y: auto; }
+    .admin-log-item {
+      display: flex; justify-content: space-between; gap: 10px; font-size: 0.7rem;
+      color: var(--text-dim); padding: 6px 9px; border-radius: 8px; background: rgba(255,255,255,0.025);
+    }
+    .admin-log-item strong { color: #d8c8ff; }
+    .admin-empty { padding: 18px; text-align: center; color: var(--text-mute); font-size: 0.76rem; }
+    @media (max-width: 700px) {
+      .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .admin-table .hide-sm { display: none; }
     }
     [hidden] { display: none !important; }
     .brand-title { white-space: nowrap; font-size: 0.98rem; }
@@ -1392,8 +1449,9 @@
       </nav>
 
       <div class="nav-cta">
-        <a href="#marketplace" class="nav-online" title="Giocatori online in questo momento"><span class="online-dot"></span><span id="nav-online-count">—</span> online</a>
-        <button id="auth-btn" class="btn-outline auth-btn" type="button"><span class="ms-logo"><span></span><span></span><span></span><span></span></span> Accedi</button>
+        <a href="#marketplace" class="nav-online" title="Players online right now"><span class="online-dot"></span><span id="nav-online-count">—</span> online</a>
+        <button id="admin-btn" class="btn-outline admin-btn" type="button" hidden>Admin</button>
+        <button id="auth-btn" class="btn-outline auth-btn" type="button"><span class="ms-logo"><span></span><span></span><span></span><span></span></span> Sign in</button>
         <button id="account-chip" class="account-chip" type="button" hidden><span class="acc-avatar" id="acc-avatar">?</span><span id="account-name">Player</span><span class="acc-coins" id="account-coins">0 coins</span></button>
         <a href="#download" class="btn-white">Download</a>
       </div>
@@ -1644,7 +1702,7 @@
       <div class="market-account" id="market-account" hidden>
         <div><strong id="ma-name">Player</strong><span class="ma-uuid" id="ma-uuid"></span></div>
         <div class="ma-wallet">&#9670; <strong id="ma-coins">0</strong> Noxil Coins</div>
-        <button class="ma-logout" id="ma-logout" type="button">Esci</button>
+        <button class="ma-logout" id="ma-logout" type="button">Sign out</button>
       </div>
 
       <div class="market-grid" id="market-grid" style="margin-top:18px">
@@ -1758,48 +1816,94 @@
 
   <div class="auth-modal" id="auth-modal" hidden>
     <div class="auth-backdrop" id="auth-backdrop"></div>
-    <div class="auth-dialog" role="dialog" aria-modal="true" aria-label="Account Microsoft">
-      <button class="auth-close" id="auth-close" type="button" aria-label="Chiudi">&#10005;</button>
+    <div class="auth-dialog" role="dialog" aria-modal="true" aria-label="Microsoft account">
+      <button class="auth-close" id="auth-close" type="button" aria-label="Close">&#10005;</button>
 
       <div id="auth-step-start">
-        <h3>Accedi con Microsoft</h3>
-        <p>Usa lo stesso account Microsoft di Minecraft / Noxil Launcher. Il sito legge il tuo nome, UUID e i tuoi Noxil Coins.</p>
-        <button class="auth-primary" id="auth-start" type="button"><span class="ms-logo"><span></span><span></span><span></span><span></span></span> Accedi con Microsoft</button>
+        <h3>Sign in with Microsoft</h3>
+        <p>Use the same Microsoft account as Minecraft / Noxil Launcher. The site reads your name, UUID and your Noxil Coins.</p>
+        <button class="auth-primary" id="auth-start" type="button"><span class="ms-logo"><span></span><span></span><span></span><span></span></span> Sign in with Microsoft</button>
         <p class="auth-status" id="auth-start-status"></p>
       </div>
 
       <div id="auth-step-code" hidden>
-        <h3>Inserisci questo codice</h3>
-        <p>Apri <a id="auth-link" href="https://www.microsoft.com/link" target="_blank" rel="noopener noreferrer">microsoft.com/link</a> e inserisci il codice:</p>
+        <h3>Enter this code</h3>
+        <p>Open <a id="auth-link" href="https://www.microsoft.com/link" target="_blank" rel="noopener noreferrer">microsoft.com/link</a> and enter the code:</p>
         <div class="auth-code" id="auth-code">--------</div>
         <div class="auth-actions">
-          <a class="auth-primary" id="auth-open" href="https://www.microsoft.com/link" target="_blank" rel="noopener noreferrer">Apri Microsoft</a>
-          <button class="auth-secondary" id="auth-copy" type="button">Copia codice</button>
+          <a class="auth-primary" id="auth-open" href="https://www.microsoft.com/link" target="_blank" rel="noopener noreferrer">Open Microsoft</a>
+          <button class="auth-secondary" id="auth-copy" type="button">Copy code</button>
         </div>
-        <p class="auth-status" id="auth-status">In attesa dell'accesso...</p>
+        <p class="auth-status" id="auth-status">Waiting for sign in...</p>
       </div>
 
       <div id="auth-step-account" hidden>
-        <h3>Il tuo account Noxil</h3>
+        <h3>Your Noxil account</h3>
         <div class="acc-summary">
           <span class="acc-avatar" id="acc-big-avatar">?</span>
           <div><strong id="acc-big-name">Player</strong><small id="acc-big-uuid"></small></div>
           <span class="acc-coins-big" id="acc-big-coins">0 coins</span>
         </div>
-        <p>Sei collegato. Puoi comprare ed equipaggiare le cape direttamente dal marketplace e scaricare NoxilClient.</p>
+        <p>You are signed in. You can buy and equip capes directly from the marketplace and download NoxilClient.</p>
         <div class="auth-actions">
-          <a class="auth-primary" id="acc-download-win" href="https://github.com/NoxilClient/NoxilClientLauncher/releases/latest/download/Noxil-Client-Setup.exe" target="_blank" rel="noopener noreferrer">Scarica NoxilClient</a>
-          <button class="auth-secondary" id="acc-logout" type="button">Disconnetti</button>
+          <a class="auth-primary" id="acc-download-win" href="https://github.com/NoxilClient/NoxilClientLauncher/releases/latest/download/Noxil-Client-Setup.exe" target="_blank" rel="noopener noreferrer">Download NoxilClient</a>
+          <button class="auth-secondary" id="acc-logout" type="button">Sign out</button>
         </div>
         <div class="auth-downloads">
-          <p style="margin:0;">Nel launcher accedi con lo stesso account Microsoft per usare le cape comprate qui.</p>
+          <p style="margin:0;">Sign in to the launcher with the same Microsoft account to use the capes you bought here.</p>
         </div>
       </div>
 
       <div id="auth-step-error" hidden>
-        <h3>Accesso non riuscito</h3>
-        <p id="auth-error-msg">Errore sconosciuto.</p>
-        <button class="auth-primary" id="auth-retry" type="button">Riprova</button>
+        <h3>Sign in failed</h3>
+        <p id="auth-error-msg">Unknown error.</p>
+        <button class="auth-primary" id="auth-retry" type="button">Try again</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-modal" id="admin-modal" hidden>
+    <div class="auth-backdrop" id="admin-backdrop"></div>
+    <div class="admin-dialog" role="dialog" aria-modal="true" aria-label="Admin Dashboard">
+      <button class="auth-close" id="admin-close" type="button" aria-label="Close">&#10005;</button>
+      <div class="admin-head">
+        <div>
+          <h3>Admin Dashboard</h3>
+          <div class="admin-sub">Signed in as <strong id="admin-who">TTMMario</strong> &bull; Noxil Coins control panel</div>
+        </div>
+        <button class="auth-secondary" id="admin-refresh" type="button">Refresh</button>
+      </div>
+      <div class="admin-stats">
+        <div class="admin-stat"><span>Players</span><strong id="admin-stat-players">0</strong></div>
+        <div class="admin-stat"><span>Total coins</span><strong id="admin-stat-coins">0</strong></div>
+        <div class="admin-stat"><span>Capes live</span><strong id="admin-stat-capes">0</strong></div>
+        <div class="admin-stat"><span>Pending capes</span><strong id="admin-stat-pending">0</strong></div>
+      </div>
+      <div class="admin-panel">
+        <h4>Give coins to everyone</h4>
+        <p>Adds the same amount of Noxil Coins to every player on the server.</p>
+        <div class="admin-giveall">
+          <input class="admin-input" id="admin-all-amount" type="number" min="1" max="1000000" step="1" value="500" aria-label="Amount for all players" />
+          <button class="auth-primary" id="admin-all-btn" type="button">Give to everyone</button>
+          <button class="auth-secondary" id="admin-all-100" type="button">+100 to everyone</button>
+          <button class="auth-secondary" id="admin-all-1000" type="button">+1000 to everyone</button>
+        </div>
+      </div>
+      <div class="admin-panel">
+        <h4>Players</h4>
+        <p>Give coins to one player. Search by username or UUID.</p>
+        <input class="admin-input admin-search" id="admin-search" type="search" placeholder="Search by username or UUID" aria-label="Search players" />
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead><tr><th>Player</th><th>Coins</th><th class="hide-sm">Capes</th><th style="text-align:right;">Give coins</th></tr></thead>
+            <tbody id="admin-users-body"><tr><td colspan="4" class="admin-empty">Loading players...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="admin-panel" style="margin-bottom:0;">
+        <h4>Recent coin grants</h4>
+        <p>Latest gifts sent from this dashboard.</p>
+        <div class="admin-list" id="admin-grants"><div class="admin-empty">No grants yet.</div></div>
       </div>
     </div>
   </div>
@@ -2090,6 +2194,15 @@
       const authErrorMsg = document.getElementById('auth-error-msg');
       const toastEl = document.getElementById('toast');
 
+      const ADMIN_UUID = '3279e69c353a47669267f9e58533b6d6';
+      const adminBtn = document.getElementById('admin-btn');
+      const adminModal = document.getElementById('admin-modal');
+      const adminUsersBody = document.getElementById('admin-users-body');
+      const adminGrants = document.getElementById('admin-grants');
+      const adminSearch = document.getElementById('admin-search');
+      const adminAllAmount = document.getElementById('admin-all-amount');
+      let adminData = { users: [], grants: [], stats: {} };
+
       let account = null;
       try {
         const saved = JSON.parse(localStorage.getItem('noxil_account') || 'null');
@@ -2164,11 +2277,30 @@
         return new Set((wallet.owned || []).map(Number));
       }
 
+      function isAdminAccount() {
+        return Boolean(account && String(account.uuid).toLowerCase() === ADMIN_UUID);
+      }
+
+      async function rememberUser() {
+        if (!account) return;
+        try {
+          await postJson('/market/user', { uuid: account.uuid, username: account.username });
+        } catch (e) {}
+      }
+
+      function escapeHtml(value) {
+        return String(value === null || value === undefined ? '' : value)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
       function updateAuthUI() {
         const logged = Boolean(account);
         if (authBtn) authBtn.hidden = logged;
         if (accountChip) accountChip.hidden = !logged;
         if (marketAccount) marketAccount.hidden = !logged;
+        if (adminBtn) adminBtn.hidden = !isAdminAccount();
+        if (!isAdminAccount() && adminModal && !adminModal.hidden) closeAdmin();
         if (logged) {
           const initial = (account.username || '?').charAt(0).toUpperCase();
           if (accountName) accountName.textContent = account.username;
@@ -2198,17 +2330,17 @@
           btn.disabled = false;
           btn.classList.remove('owned', 'equipped');
           if (!account) {
-            btn.textContent = 'Accedi per comprare';
+            btn.textContent = 'Sign in to buy';
           } else {
             const isOwned = owned.has(id) || card.dataset.authorUuid === account.uuid;
             if (Number(wallet.equipped) === id) {
-              btn.textContent = 'Equipaggiata ✓ (clic per togliere)';
+              btn.textContent = 'Equipped ✓ (click to remove)';
               btn.classList.add('equipped');
             } else if (isOwned) {
-              btn.textContent = 'Equipaggia';
+              btn.textContent = 'Equip';
               btn.classList.add('owned');
             } else {
-              btn.textContent = price === 0 ? 'Compra · Gratis' : 'Compra · ' + price + ' coins';
+              btn.textContent = price === 0 ? 'Buy · Free' : 'Buy · ' + price + ' coins';
             }
           }
         });
@@ -2225,7 +2357,7 @@
             wallet.listings = Array.isArray(data.listings) ? data.listings : [];
           }
         } catch (e) {
-          showToast('Non riesco a caricare il portafoglio. Riprova.', true);
+          showToast('Could not load your wallet. Try again.', true);
         }
         updateAuthUI();
         refreshCardButtons();
@@ -2267,7 +2399,7 @@
         const img = document.createElement('img');
         img.className = 'pp-cape';
         img.src = imgSrc;
-        img.alt = 'Cape sulla schiena di Steve';
+        img.alt = 'Cape on Steve\'s back';
         img.loading = 'lazy';
         img.decoding = 'async';
         img.draggable = false;
@@ -2310,7 +2442,7 @@
         shadow.className = 'pp-shadow';
         const hint = document.createElement('span');
         hint.className = 'steve-hint';
-        hint.textContent = 'trascina per ruotare';
+        hint.textContent = 'drag to rotate';
         stage.appendChild(shadow);
         stage.appendChild(steve);
         stage.appendChild(hint);
@@ -2333,12 +2465,12 @@
           img.addEventListener('error', () => {
             stage.remove();
             preview.classList.add('empty');
-            preview.textContent = 'Anteprima non disponibile';
+            preview.textContent = 'Preview not available';
           });
           preview.appendChild(stage);
         } else {
           preview.classList.add('empty');
-          preview.textContent = 'Nessuna anteprima';
+          preview.textContent = 'No preview';
         }
 
         const meta = document.createElement('div');
@@ -2353,14 +2485,14 @@
 
         const author = document.createElement('div');
         author.className = 'market-author';
-        author.textContent = 'di ' + (cape.author || 'Noxil');
+        author.textContent = 'by ' + (cape.author || 'Noxil');
 
         const actions = document.createElement('div');
         actions.className = 'market-actions';
         const buyBtn = document.createElement('button');
         buyBtn.type = 'button';
         buyBtn.className = 'buy-btn';
-        buyBtn.textContent = 'Accedi per comprare';
+        buyBtn.textContent = 'Sign in to buy';
         buyBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           onCardAction(cape, buyBtn);
@@ -2385,20 +2517,20 @@
             const res = await postJson('/market/equip', { uuid: account.uuid, capeId: 0 });
             if (!res.ok) throw new Error(res.error || 'Equipaggiamento non riuscito');
             wallet.equipped = null;
-            showToast('Cape tolta.');
+            showToast('Cape removed.');
           } else if (isOwned) {
             const res = await postJson('/market/equip', { uuid: account.uuid, capeId: id });
             if (!res.ok) throw new Error(res.error || 'Equipaggiamento non riuscito');
             wallet.equipped = id;
-            showToast('Cape equipaggiata!');
+            showToast('Cape equipped!');
           } else {
             const res = await postJson('/market/buy', { uuid: account.uuid, capeId: id });
             if (!res.ok) throw new Error(res.error || 'Acquisto non riuscito');
-            showToast('Cape comprata! Ora puoi equipaggiarla.');
+            showToast('Cape purchased! You can now equip it.');
             await loadWallet();
           }
         } catch (err) {
-          showToast(err.message || 'Operazione non riuscita.', true);
+          showToast(err.message || 'Action failed.', true);
         }
         await loadWallet();
       }
@@ -2409,7 +2541,7 @@
         grid.innerHTML = '';
         const shown = list.slice(0, 12);
         if (!shown.length) {
-          grid.innerHTML = '<div class="market-card"><div class="market-cape empty">Il marketplace è ancora vuoto</div></div>';
+          grid.innerHTML = '<div class="market-card"><div class="market-cape empty">The marketplace is still empty</div></div>';
           if (capeCount) capeCount.textContent = '0';
           return;
         }
@@ -2448,10 +2580,10 @@
         errCard.className = 'market-card';
         const errBox = document.createElement('div');
         errBox.className = 'market-cape empty';
-        errBox.textContent = 'Marketplace momentaneamente offline';
+        errBox.textContent = 'Marketplace temporarily offline';
         errCard.appendChild(errBox);
         grid.appendChild(errCard);
-        if (note) note.textContent = 'Il server marketplace non è raggiungibile in questo momento. Riprova tra poco.';
+        if (note) note.textContent = 'The marketplace server is not reachable right now. Try again soon.';
       }
 
       // ---------- Microsoft device-code login modal ----------
@@ -2479,19 +2611,19 @@
 
       async function startLogin() {
         showStep('start');
-        if (authStartStatus) { authStartStatus.textContent = 'Contatto Microsoft...'; authStartStatus.classList.remove('error'); }
+        if (authStartStatus) { authStartStatus.textContent = 'Contacting Microsoft...'; authStartStatus.classList.remove('error'); }
         try {
           const data = await postJson('/auth/device/start', {}, 20000);
-          if (!data.ok) throw new Error(data.error || 'Microsoft non ha risposto.');
+          if (!data.ok) throw new Error(data.error || 'Microsoft did not respond.');
           authCode.textContent = String(data.userCode || '').replace(/(.{4})(?=.)/g, '$1 ');
           const uri = data.verificationUri || 'https://www.microsoft.com/link';
           authLink.href = uri;
           authOpen.href = uri;
-          if (authStatus) { authStatus.textContent = 'In attesa dell\'accesso...'; authStatus.classList.remove('error'); }
+          if (authStatus) { authStatus.textContent = 'Waiting for sign in...'; authStatus.classList.remove('error'); }
           showStep('code');
           schedulePoll(data.deviceCode, (Number(data.interval) || 5) * 1000);
         } catch (err) {
-          authErrorMsg.textContent = err.message || 'Impossibile avviare l\'accesso.';
+          authErrorMsg.textContent = err.message || 'Could not start the login.';
           showStep('error');
         }
       }
@@ -2516,7 +2648,8 @@
             wallet = { coins: 0, owned: [], equipped: null, listings: [] };
             updateAuthUI();
             closeModal();
-            showToast('Accesso riuscito. Ciao ' + account.username + '!');
+            rememberUser();
+            showToast('Signed in. Welcome ' + account.username + '!');
             await loadWallet();
             return;
           }
@@ -2524,15 +2657,148 @@
             schedulePoll(deviceCode, 5000);
             return;
           }
-          throw new Error(data.error || 'Accesso non riuscito.');
+          throw new Error(data.error || 'Login failed.');
         } catch (err) {
-          if ((err.message || '').includes('Codice non valido') || (err.message || '').includes('scaduto')) {
+          if ((err.message || '').includes('Invalid or expired') || (err.message || '').includes('expired')) {
             authErrorMsg.textContent = err.message;
             showStep('error');
           } else {
             schedulePoll(deviceCode, 5000);
           }
         }
+      }
+
+      // ---------- Admin dashboard (TTMMario only) ----------
+      function openAdmin() {
+        if (!isAdminAccount()) return;
+        adminModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (adminSearch) adminSearch.value = '';
+        loadAdmin();
+      }
+
+      function closeAdmin() {
+        if (adminModal) adminModal.hidden = true;
+        if (document.getElementById('auth-modal').hidden) document.body.style.overflow = '';
+      }
+
+      function renderAdminGrants(list) {
+        if (!adminGrants) return;
+        if (!list || !list.length) {
+          adminGrants.innerHTML = '<div class="admin-empty">No grants yet.</div>';
+          return;
+        }
+        adminGrants.innerHTML = list.map(g => {
+          const who = g.targetName || (g.targetUuid || '').slice(0, 8) + '...';
+          const when = new Date(Number(g.createdAt) || Date.now()).toLocaleString();
+          return '<div class="admin-log-item"><span>Gave <strong>+' + escapeHtml(g.amount) + ' coins</strong> to <strong>' +
+            escapeHtml(who) + '</strong></span><span>' + escapeHtml(when) + '</span></div>';
+        }).join('');
+      }
+
+      function renderAdminUsers() {
+        if (!adminUsersBody) return;
+        const query = (adminSearch ? adminSearch.value : '').trim().toLowerCase();
+        const users = (adminData.users || []).filter(u => {
+          if (!query) return true;
+          return String(u.username || '').toLowerCase().includes(query) || String(u.uuid || '').toLowerCase().includes(query);
+        });
+        if (!users.length) {
+          adminUsersBody.innerHTML = '<tr><td colspan="4" class="admin-empty">' +
+            (query ? 'No players match your search.' : 'No players yet.') + '</td></tr>';
+          return;
+        }
+        adminUsersBody.innerHTML = users.map(u => {
+          const name = u.username || 'Unknown player';
+          const initial = name.charAt(0).toUpperCase();
+          const uuidShort = String(u.uuid || '').slice(0, 8) + '...';
+          return '<tr data-uuid="' + escapeHtml(u.uuid) + '">' +
+            '<td><div class="admin-user"><span class="acc-avatar">' + escapeHtml(initial) + '</span><div>' +
+            '<strong>' + escapeHtml(name) + '</strong><small>' + escapeHtml(uuidShort) + '</small></div></div></td>' +
+            '<td class="admin-coins">&#9670; ' + escapeHtml(u.coins) + '</td>' +
+            '<td class="hide-sm">' + escapeHtml(u.owned || 0) + '</td>' +
+            '<td><div class="admin-actions">' +
+            '<button class="admin-chip" data-give="100" type="button">+100</button>' +
+            '<button class="admin-chip" data-give="500" type="button">+500</button>' +
+            '<button class="admin-chip" data-give="1000" type="button">+1000</button>' +
+            '<input class="admin-row-input" type="number" min="1" max="1000000" placeholder="Amount" aria-label="Custom amount" />' +
+            '<button class="admin-chip" data-give="custom" type="button">Give</button>' +
+            '</div></td></tr>';
+        }).join('');
+      }
+
+      function renderAdmin() {
+        const stats = adminData.stats || {};
+        const setText = (id, value) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = String(value === undefined || value === null ? 0 : value);
+        };
+        setText('admin-stat-players', stats.players || 0);
+        setText('admin-stat-coins', stats.totalCoins || 0);
+        setText('admin-stat-capes', stats.capes || 0);
+        setText('admin-stat-pending', stats.pending || 0);
+        if (adminUsersBody) adminUsersBody.innerHTML = '<tr><td colspan="4" class="admin-empty">Loading players...</td></tr>';
+        renderAdminUsers();
+        renderAdminGrants(adminData.grants || []);
+      }
+
+      async function loadAdmin() {
+        if (!isAdminAccount()) return;
+        try {
+          const data = await fetchJson('/admin/users?adminUuid=' + encodeURIComponent(account.uuid), 15000);
+          if (!data || !data.ok) throw new Error((data && data.error) || 'Could not load dashboard.');
+          adminData = {
+            users: Array.isArray(data.users) ? data.users : [],
+            grants: Array.isArray(data.grants) ? data.grants : [],
+            stats: data.stats || {}
+          };
+          renderAdmin();
+        } catch (err) {
+          if (adminUsersBody) {
+            adminUsersBody.innerHTML = '<tr><td colspan="4" class="admin-empty">' +
+              escapeHtml(err.message || 'Could not load dashboard.') + '</td></tr>';
+          }
+          showToast(err.message || 'Could not load dashboard.', true);
+        }
+      }
+
+      async function applyAdminResult(res) {
+        if (res && Array.isArray(res.users)) adminData.users = res.users;
+        if (res && Array.isArray(res.grants)) adminData.grants = res.grants;
+        const users = adminData.users || [];
+        adminData.stats = {
+          ...(adminData.stats || {}),
+          players: users.length,
+          totalCoins: users.reduce((sum, u) => sum + (Number(u.coins) || 0), 0)
+        };
+        renderAdmin();
+        if (account) await loadWallet();
+      }
+
+      async function giveCoins(payload, buttons) {
+        if (!isAdminAccount()) return;
+        if (buttons) buttons.forEach(b => { b.disabled = true; });
+        try {
+          const res = await postJson('/admin/grant', { adminUuid: account.uuid, ...payload }, 20000);
+          if (!res || !res.ok) throw new Error((res && res.error) || 'Grant failed.');
+          await applyAdminResult(res);
+          const amount = Number(res.amount) || 0;
+          if (payload.all) showToast('Gave +' + amount + ' coins to ' + res.granted + (res.granted === 1 ? ' player.' : ' players.'));
+          else showToast('Gave +' + amount + ' coins.');
+        } catch (err) {
+          showToast(err.message || 'Grant failed.', true);
+        }
+        if (buttons) buttons.forEach(b => { b.disabled = false; });
+      }
+
+      function giveAllFromInput(forcedAmount) {
+        const amount = forcedAmount !== undefined ? forcedAmount : Math.round(Number(adminAllAmount && adminAllAmount.value));
+        if (!Number.isFinite(amount) || amount < 1) {
+          showToast('Enter a valid amount (1 or more).', true);
+          return;
+        }
+        const buttons = ['admin-all-btn', 'admin-all-100', 'admin-all-1000'].map(id => document.getElementById(id)).filter(Boolean);
+        giveCoins({ all: true, amount }, buttons);
       }
 
       function logout() {
@@ -2543,7 +2809,7 @@
         closeModal();
         updateAuthUI();
         refreshCardButtons();
-        showToast('Disconnesso.');
+        showToast('Signed out.');
       }
 
       if (authBtn) authBtn.addEventListener('click', () => openModal('start'));
@@ -2555,18 +2821,51 @@
       document.getElementById('ma-logout').addEventListener('click', logout);
       const accLogout = document.getElementById('acc-logout');
       if (accLogout) accLogout.addEventListener('click', logout);
+      if (adminBtn) adminBtn.addEventListener('click', openAdmin);
+      document.getElementById('admin-close').addEventListener('click', closeAdmin);
+      document.getElementById('admin-backdrop').addEventListener('click', closeAdmin);
+      document.getElementById('admin-refresh').addEventListener('click', loadAdmin);
+      document.getElementById('admin-all-btn').addEventListener('click', () => giveAllFromInput());
+      document.getElementById('admin-all-100').addEventListener('click', () => giveAllFromInput(100));
+      document.getElementById('admin-all-1000').addEventListener('click', () => giveAllFromInput(1000));
+      if (adminSearch) adminSearch.addEventListener('input', renderAdminUsers);
+      if (adminUsersBody) adminUsersBody.addEventListener('click', (e) => {
+        const btn = e.target.closest('button.admin-chip');
+        if (!btn) return;
+        const row = btn.closest('tr');
+        if (!row) return;
+        const uuid = row.dataset.uuid;
+        if (!uuid) return;
+        let amount;
+        if (btn.dataset.give === 'custom') {
+          const input = row.querySelector('.admin-row-input');
+          amount = Math.round(Number(input && input.value));
+        } else {
+          amount = Number(btn.dataset.give);
+        }
+        if (!Number.isFinite(amount) || amount < 1) {
+          showToast('Enter a valid amount (1 or more).', true);
+          return;
+        }
+        giveCoins({ uuid, amount }, [btn]);
+      });
       document.getElementById('auth-copy').addEventListener('click', () => {
         const code = authCode.textContent.replace(/\s+/g, '');
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(code).then(() => showToast('Codice copiato.'), () => showToast('Copia il codice a mano.', true));
+          navigator.clipboard.writeText(code).then(() => showToast('Code copied.'), () => showToast('Copy the code manually.', true));
         } else {
-          showToast('Copia il codice a mano.', true);
+          showToast('Copy the code manually.', true);
         }
       });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (adminModal && !adminModal.hidden) closeAdmin();
+          else if (!modal.hidden) closeModal();
+        }
+      });
 
       updateAuthUI();
-      if (account) loadWallet();
+      if (account) { loadWallet(); rememberUser(); }
       loadOnline();
       setInterval(() => { if (!document.hidden) loadOnline(); }, 20000);
 
