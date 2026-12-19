@@ -1927,13 +1927,14 @@
         <div class="admin-stat"><span>Pending capes</span><strong id="admin-stat-pending">0</strong></div>
       </div>
       <div class="admin-panel">
-        <h4>Give coins to everyone</h4>
-        <p>Adds the same amount of Noxil Coins to every player on the server.</p>
+        <h4>Give or remove coins for everyone</h4>
+        <p>Adds or removes the same amount of Noxil Coins to every player on the server.</p>
         <div class="admin-giveall">
           <input class="admin-input" id="admin-all-amount" type="number" min="1" max="1000000" step="1" value="500" aria-label="Amount for all players" />
           <button class="auth-primary" id="admin-all-btn" type="button">Give to everyone</button>
           <button class="auth-secondary" id="admin-all-100" type="button">+100 to everyone</button>
           <button class="auth-secondary" id="admin-all-1000" type="button">+1000 to everyone</button>
+          <button class="auth-secondary" id="admin-all-remove" type="button">Remove amount from everyone</button>
         </div>
       </div>
       <div class="admin-panel">
@@ -2738,7 +2739,11 @@
         adminGrants.innerHTML = list.map(g => {
           const who = g.targetName || (g.targetUuid || '').slice(0, 8) + '...';
           const when = new Date(Number(g.createdAt) || Date.now()).toLocaleString();
-          return '<div class="admin-log-item"><span>Gave <strong>+' + escapeHtml(g.amount) + ' coins</strong> to <strong>' +
+          const amt = Number(g.amount) || 0;
+          const action = amt < 0
+            ? 'Removed <strong>' + escapeHtml(Math.abs(amt)) + ' coins</strong> from <strong>'
+            : 'Gave <strong>+' + escapeHtml(amt) + ' coins</strong> to <strong>';
+          return '<div class="admin-log-item"><span>' + action +
             escapeHtml(who) + '</strong></span><span>' + escapeHtml(when) + '</span></div>';
         }).join('');
       }
@@ -2770,6 +2775,7 @@
             '<button class="admin-chip" data-give="1000" type="button">+1000</button>' +
             '<input class="admin-row-input" type="number" min="1" max="1000000" placeholder="Amount" aria-label="Custom amount" />' +
             '<button class="admin-chip" data-give="custom" type="button">Give</button>' +
+            '<button class="admin-chip" data-remove="custom" type="button">Remove</button>' +
             '</div></td></tr>';
         }).join('');
       }
@@ -2830,21 +2836,24 @@
           if (!res || !res.ok) throw new Error((res && res.error) || 'Grant failed.');
           await applyAdminResult(res);
           const amount = Number(res.amount) || 0;
-          if (payload.all) showToast('Gave +' + amount + ' coins to ' + res.granted + (res.granted === 1 ? ' player.' : ' players.'));
-          else showToast('Gave +' + amount + ' coins.');
+          const negative = amount < 0;
+          const abs = Math.abs(amount);
+          if (payload.all) showToast((negative ? 'Removed ' + abs + ' coins from ' : 'Gave +' + abs + ' coins to ') + res.granted + (res.granted === 1 ? ' player.' : ' players.'));
+          else showToast(negative ? 'Removed ' + abs + ' coins.' : 'Gave +' + abs + ' coins.');
         } catch (err) {
           showToast(err.message || 'Grant failed.', true);
         }
         if (buttons) buttons.forEach(b => { b.disabled = false; });
       }
 
-      function giveAllFromInput(forcedAmount) {
-        const amount = forcedAmount !== undefined ? forcedAmount : Math.round(Number(adminAllAmount && adminAllAmount.value));
-        if (!Number.isFinite(amount) || amount < 1) {
+      function giveAllFromInput(forcedAmount, remove) {
+        const raw = forcedAmount !== undefined ? forcedAmount : Math.round(Number(adminAllAmount && adminAllAmount.value));
+        const amount = remove ? -Math.abs(raw) : raw;
+        if (!Number.isFinite(raw) || Math.abs(raw) < 1) {
           showToast('Enter a valid amount (1 or more).', true);
           return;
         }
-        const buttons = ['admin-all-btn', 'admin-all-100', 'admin-all-1000'].map(id => document.getElementById(id)).filter(Boolean);
+        const buttons = ['admin-all-btn', 'admin-all-100', 'admin-all-1000', 'admin-all-remove'].map(id => document.getElementById(id)).filter(Boolean);
         giveCoins({ all: true, amount }, buttons);
       }
 
@@ -2875,6 +2884,7 @@
       document.getElementById('admin-all-btn').addEventListener('click', () => giveAllFromInput());
       document.getElementById('admin-all-100').addEventListener('click', () => giveAllFromInput(100));
       document.getElementById('admin-all-1000').addEventListener('click', () => giveAllFromInput(1000));
+      document.getElementById('admin-all-remove').addEventListener('click', () => giveAllFromInput(undefined, true));
       if (adminSearch) adminSearch.addEventListener('input', renderAdminUsers);
       if (adminUsersBody) adminUsersBody.addEventListener('click', (e) => {
         const btn = e.target.closest('button.admin-chip');
@@ -2883,8 +2893,9 @@
         if (!row) return;
         const uuid = row.dataset.uuid;
         if (!uuid) return;
+        const remove = btn.dataset.remove === 'custom';
         let amount;
-        if (btn.dataset.give === 'custom') {
+        if (btn.dataset.give === 'custom' || remove) {
           const input = row.querySelector('.admin-row-input');
           amount = Math.round(Number(input && input.value));
         } else {
@@ -2894,6 +2905,7 @@
           showToast('Enter a valid amount (1 or more).', true);
           return;
         }
+        if (remove) amount = -amount;
         giveCoins({ uuid, amount }, [btn]);
       });
       document.getElementById('auth-copy').addEventListener('click', () => {
