@@ -1271,6 +1271,15 @@
       background: rgba(35, 63, 93, 0.6);
       backface-visibility: hidden;
     }
+    .pp-3d-canvas {
+      position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none; user-select: none;
+    }
+    .pp-wings { z-index: 1; filter: drop-shadow(0 8px 14px rgba(4, 22, 48, 0.6)); }
+    .pp-pet { z-index: 2; filter: drop-shadow(0 8px 10px rgba(4, 22, 48, 0.55)); }
+    .steve-scene.wings-scene .steve { z-index: 2; }
+    .steve-scene.wings-scene .steve-hint, .steve-scene.pet-scene .steve-hint { z-index: 3; }
     .pp-shadow {
       position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%);
       width: 86px; height: 14px; border-radius: 50%;
@@ -2997,6 +3006,190 @@
         return (account && account.skinUrl) ? account.skinUrl : 'assets/steve-skin.png';
       }
 
+      function previewKind(cape) {
+        const n = String((cape && cape.name) || '').toLowerCase();
+        if (n.includes('wing')) {
+          return { type: 'wings', style: n.includes('angel') ? 'angel' : (n.includes('demon') ? 'demon' : 'dragon') };
+        }
+        if (n.includes('pet')) {
+          return { type: 'pet', style: n.includes('trex') || n.includes('t-rex') ? 'trex' : (n.includes('cat') ? 'cat' : 'dog') };
+        }
+        return { type: 'cape', style: '' };
+      }
+
+      function previewShade(hex, f) {
+        const n = parseInt(hex.replace('#', ''), 16);
+        const r = Math.max(0, Math.min(255, Math.round(((n >> 16) & 255) * f)));
+        const g = Math.max(0, Math.min(255, Math.round(((n >> 8) & 255) * f)));
+        const b = Math.max(0, Math.min(255, Math.round((n & 255) * f)));
+        return 'rgb(' + r + ',' + g + ',' + b + ')';
+      }
+
+      // Blocky 3D pet drawn on a canvas (front + top + side faces), clearly not a cape.
+      function drawBlockPet(ctx, style, now) {
+        const W = 520, H = 420;
+        ctx.clearRect(0, 0, W, H);
+        const t = now / 1000;
+        const bob = Math.sin(t * 2.1) * 8;
+        const s = 12.5, cx = 236, feetY = 356 + bob;
+        const px = x => cx + x * s;
+        const py = y => feetY - y * s;
+        function block(bx, by, w, h, d, color) {
+          const x = px(bx - w / 2), y = py(by + h / 2);
+          const bw = w * s, bh = h * s;
+          const ox = d * s * 0.55, oy = -d * s * 0.48;
+          // top
+          ctx.fillStyle = previewShade(color, 1.16);
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + ox, y + oy);
+          ctx.lineTo(x + bw + ox, y + oy); ctx.lineTo(x + bw, y); ctx.closePath(); ctx.fill();
+          // right side
+          ctx.fillStyle = previewShade(color, 0.72);
+          ctx.beginPath(); ctx.moveTo(x + bw, y); ctx.lineTo(x + bw + ox, y + oy);
+          ctx.lineTo(x + bw + ox, y + bh + oy); ctx.lineTo(x + bw, y + bh); ctx.closePath(); ctx.fill();
+          // front
+          ctx.fillStyle = previewShade(color, 1.0);
+          ctx.fillRect(x, y, bw, bh);
+          ctx.strokeStyle = 'rgba(4, 16, 36, 0.30)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x, y, bw, bh);
+        }
+        function faceQuad(bx, by, w, h, color, round) {
+          const x = px(bx - w / 2), y = py(by + h / 2), bw = w * s, bh = h * s;
+          ctx.fillStyle = color;
+          if (round && ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x, y, bw, bh, bw * 0.35); ctx.fill(); }
+          else ctx.fillRect(x, y, bw, bh);
+        }
+        function eyes(ex, ey, w, h, pr, ph) {
+          faceQuad(-ex, ey, w, h, '#ffffff', true);
+          faceQuad(ex, ey, w, h, '#ffffff', true);
+          faceQuad(-ex - 0.15, ey - 0.12, pr, ph, '#111111', true);
+          faceQuad(ex + 0.15, ey - 0.12, pr, ph, '#111111', true);
+        }
+        if (style === 'trex') {
+          const body = '#4cc45a', belly = '#d9f2a8', dark = '#2f8a40', spike = '#ffd84a', pink = '#ff9aa8';
+          const wag = Math.sin(t * 3.0) * 0.9;
+          // tail behind
+          block(wag * 1.8 + 2.0, 9.4, 1.6, 1.6, 2.4, body);
+          block(wag + 1.0, 10.0, 2.6, 2.6, 4.2, body);
+          // legs
+          block(-1.5, 6.2, 2.2, 3.0, 3.0, body);
+          block(1.5, 6.2, 2.2, 3.0, 3.0, body);
+          // body + belly
+          block(0, 12.5, 5.0, 5.0, 5.0, body);
+          faceQuad(0, 11.9, 3.4, 3.2, belly, true);
+          // tiny arms
+          block(-2.9, 13.7, 1.1, 1.1, 2.0, dark);
+          block(2.9, 13.7, 1.1, 1.1, 2.0, dark);
+          // big cute head
+          block(0, 20.6, 6.2, 5.2, 5.0, body);
+          block(0, 19.7, 4.0, 2.6, 2.2, body);
+          faceQuad(0, 18.5, 3.2, 0.7, belly, true);
+          // eyes + cheeks
+          eyes(1.8, 21.6, 2.1, 2.1, 1.0, 1.1);
+          faceQuad(-2.6, 20.3, 0.9, 0.6, pink, true);
+          faceQuad(2.6, 20.3, 0.9, 0.6, pink, true);
+          // golden back spikes
+          block(0, 24.8, 1.0, 1.3, 1.0, spike);
+          block(0, 15.6, 1.0, 1.2, 1.0, spike);
+          block(wag + 1.2, 13.4, 0.9, 1.0, 0.9, spike);
+        } else if (style === 'cat') {
+          const body = '#e08a3c', head = '#f2a65a', ear = '#8b4a1f', eye = '#3ba55d', snout = '#ffe3c2';
+          const wag = Math.sin(t * 2.6) * 0.8;
+          block(wag + 1.5, 13.0, 1.3, 1.3, 2.4, body);
+          block(-1.5, 10.2, 1.4, 1.8, 1.4, body);
+          block(1.5, 10.2, 1.4, 1.8, 1.4, body);
+          block(0, 12.6, 5.0, 4.0, 5.6, body);
+          block(0, 16.2, 4.6, 4.2, 4.2, head);
+          block(-1.5, 19.2, 1.4, 1.7, 1.2, ear);
+          block(1.5, 19.2, 1.4, 1.7, 1.2, ear);
+          block(0, 15.1, 2.4, 1.6, 1.2, snout);
+          eyes(1.1, 16.6, 1.5, 1.5, 0.7, 0.9);
+          faceQuad(-1.1, 16.6, 1.5, 1.5, eye, true);
+          faceQuad(1.1, 16.6, 1.5, 1.5, eye, true);
+          faceQuad(0, 15.6, 0.8, 0.6, pink, true);
+        } else {
+          const body = '#b07a45', head = '#d9a066', ear = '#6b4423', snout = '#f2d7b6';
+          const wag = Math.sin(t * 3.2) * 1.0;
+          block(wag + 1.5, 13.6, 1.3, 1.3, 2.2, body);
+          block(-1.5, 10.2, 1.4, 1.8, 1.4, body);
+          block(1.5, 10.2, 1.4, 1.8, 1.4, body);
+          block(0, 12.6, 5.0, 4.0, 5.6, body);
+          block(0, 16.6, 4.6, 4.2, 4.2, head);
+          block(-1.5, 19.6, 1.4, 1.8, 1.2, ear);
+          block(1.5, 19.6, 1.4, 1.8, 1.2, ear);
+          block(0, 15.4, 2.4, 1.6, 1.2, snout);
+          faceQuad(0, 15.7, 0.8, 0.6, '#1b1b1b', true);
+          faceQuad(-1.1, 16.9, 1.3, 1.3, '#1b1b1b', true);
+          faceQuad(1.1, 16.9, 1.3, 1.3, '#1b1b1b', true);
+          faceQuad(-1.1, 17.0, 0.45, 0.45, '#ffffff', true);
+          faceQuad(1.1, 17.0, 0.45, 0.45, '#ffffff', true);
+        }
+      }
+
+      // Big feathered 3D wings behind the player.
+      function drawWingPreview(ctx, style, now) {
+        const W = 600, H = 400;
+        ctx.clearRect(0, 0, W, H);
+        const t = now / 1000;
+        const pal = style === 'angel' ? ['#9fb4d6', '#f2f7ff', '#ffe08a']
+          : (style === 'demon' ? ['#0e061a', '#6b2bc0', '#e0a0ff'] : ['#06142e', '#1672d8', '#b8f0ff']);
+        const cx = 300, cy = 226;
+        for (const side of [-1, 1]) {
+          for (let layer = 0; layer < 2; layer++) {
+            const count = layer === 0 ? 9 : 6;
+            for (let i = 0; i < count; i++) {
+              const tt = count <= 1 ? 0 : i / (count - 1);
+              const deg = (layer === 0 ? -38 + i * 15 : -22 + i * 12)
+                + Math.sin(t * 2.2 + i * 0.35 + layer) * 6;
+              const a = deg * Math.PI / 180;
+              const len = layer === 0 ? 132 + 48 * Math.sin(tt * Math.PI) : 82 + 26 * Math.sin(tt * Math.PI);
+              const rx = cx + side * 12, ry = cy - 10;
+              const dx = Math.cos(a), dy = -Math.sin(a);
+              const tipX = rx + side * dx * len, tipY = ry + dy * len;
+              const px = -dy, py = dx;
+              const wb = layer === 0 ? 21 : 16, wt = 4;
+              ctx.beginPath();
+              ctx.moveTo(rx + px * wb, ry + py * wb);
+              ctx.quadraticCurveTo(rx + side * dx * len * 0.55 + px * wb * 0.75, ry + dy * len * 0.55 + py * wb * 0.75,
+                tipX + px * wt, tipY + py * wt);
+              ctx.lineTo(tipX - px * wt, tipY - py * wt);
+              ctx.quadraticCurveTo(rx + side * dx * len * 0.55 - px * wb * 0.75, ry + dy * len * 0.55 - py * wb * 0.75,
+                rx - px * wb, ry - py * wb);
+              ctx.closePath();
+              const g = ctx.createLinearGradient(rx, ry, tipX, tipY);
+              g.addColorStop(0, layer === 0 ? pal[0] : pal[1]);
+              g.addColorStop(0.55, pal[1]);
+              g.addColorStop(1, pal[2]);
+              ctx.fillStyle = g;
+              ctx.shadowColor = pal[1];
+              ctx.shadowBlur = 12;
+              ctx.fill();
+              ctx.shadowBlur = 0;
+              ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      function addPreviewCanvas(stage, cls, width, height, drawFn) {
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        canvas.className = 'pp-3d-canvas ' + cls;
+        canvas.style.width = (width / 2) + 'px';
+        canvas.style.height = (height / 2) + 'px';
+        canvas.setAttribute('aria-label', cls === 'pp-wings' ? '3D Wings preview' : '3D Pet preview');
+        stage.appendChild(canvas);
+        const ctx = canvas.getContext('2d');
+        const loop = () => drawFn(ctx, performance.now());
+        loop();
+        const timer = setInterval(() => {
+          if (!document.body.contains(canvas)) { clearInterval(timer); return; }
+          loop();
+        }, 50);
+      }
+
       function loadCapeInto(capeWrap, imgSrc) {
         // Animated capes are vertical filmstrips (80 x 128 per frame, old ones
         // 80 x 176) with a trailing NOXILMS=<delay> marker: draw them on a canvas.
@@ -3060,7 +3253,8 @@
         probe.src = imgSrc;
       }
 
-      function buildSteve(stage, imgSrc) {
+      function buildSteve(stage, imgSrc, cape) {
+        const kind = previewKind(cape);
         const steve = document.createElement('div');
         steve.className = 'steve player';
         const skinStyle = document.createElement('style');
@@ -3071,10 +3265,19 @@
         addBox(steve, 's-arm l', 'arm-l');
         addBox(steve, 's-arm r', 'arm-r');
 
-        const capeWrap = document.createElement('div');
-        capeWrap.className = 'cape-wrap';
-        loadCapeInto(capeWrap, imgSrc);
-        steve.appendChild(capeWrap);
+        if (kind.type === 'wings') {
+          stage.classList.add('wings-scene');
+          addPreviewCanvas(stage, 'pp-wings', 600, 400, (ctx, now) => drawWingPreview(ctx, kind.style, now));
+        } else if (kind.type === 'pet') {
+          stage.classList.add('pet-scene');
+          steve.style.display = 'none';
+          addPreviewCanvas(stage, 'pp-pet', 520, 420, (ctx, now) => drawBlockPet(ctx, kind.style, now));
+        } else {
+          const capeWrap = document.createElement('div');
+          capeWrap.className = 'cape-wrap';
+          loadCapeInto(capeWrap, imgSrc);
+          steve.appendChild(capeWrap);
+        }
 
         // Drag to rotate in real 3D (works with mouse, touch and pen)
         let rotX = -6, rotY = -22, dragging = false, lastX = 0, lastY = 0;
@@ -3131,7 +3334,7 @@
           const stage = document.createElement('div');
           stage.className = 'steve-scene';
           stage.dataset.skinId = String(cape.id || 0) + '-' + Math.random().toString(36).slice(2, 7);
-          buildSteve(stage, imgSrc);
+          buildSteve(stage, imgSrc, cape);
           preview.appendChild(stage);
         } else {
           preview.classList.add('empty');
