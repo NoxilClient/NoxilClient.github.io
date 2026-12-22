@@ -2224,6 +2224,13 @@
         </article>
       </div>
 
+      <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;color:#fff;margin:6px 0 2px">Cosmetics in the Store</h3>
+      <p style="color:var(--text-dim);font-size:0.86rem;margin:0 0 4px">Noxil Cape (free), paid capes, Wings and Pets. Buy with Noxil Coins or pay with your card.</p>
+      <div class="market-grid" id="store-grid" style="margin-top:12px;margin-bottom:22px">
+        <div class="market-skeleton"></div>
+        <div class="market-skeleton"></div>
+        <div class="market-skeleton"></div>
+      </div>
       <div class="store-includes" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;color:var(--text-dim);font-size:0.82rem">
         <span class="np-inst">Capes (Coins)</span>
         <span class="np-inst">Wings (Coins, visible on elytra)</span>
@@ -2237,10 +2244,10 @@
       <div class="section-head">
         <div>
           <div class="eyebrow">Noxil Marketplace &bull; Live Backend</div>
-          <h2 class="section-title">Capes from the community</h2>
+          <h2 class="section-title">Community Marketplace</h2>
         </div>
         <p class="section-note">
-          Real capes published on the Noxil Marketplace server. Buy, equip and show them in-game across all supported versions.
+          Free capes made by the community. Paid cosmetics, Wings, Pets and the Noxil Cape are in the Store above.
         </p>
       </div>
 
@@ -2255,13 +2262,6 @@
         <button class="ma-logout" id="ma-logout" type="button">Sign out</button>
       </div>
 
-      <div class="market-tabs" id="market-tabs" style="display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap">
-        <button type="button" class="buy-btn market-tab is-active" data-filter="all">All</button>
-        <button type="button" class="buy-btn market-tab" data-filter="free">Free cape</button>
-        <button type="button" class="buy-btn market-tab" data-filter="capes">Capes</button>
-        <button type="button" class="buy-btn market-tab" data-filter="wings">Wings</button>
-        <button type="button" class="buy-btn market-tab" data-filter="pets">Pets</button>
-      </div>
       <div class="market-grid" id="market-grid" style="margin-top:18px">
         <div class="market-skeleton"></div>
         <div class="market-skeleton"></div>
@@ -2744,6 +2744,7 @@
     (function () {
       const API = 'https://minecraft-backend-feej.onrender.com';
       const grid = document.getElementById('market-grid');
+      const storeGrid = document.getElementById('store-grid');
       const note = document.getElementById('market-note');
       const capeCount = document.getElementById('market-cape-count');
       const onlineTargets = [
@@ -2910,7 +2911,7 @@
 
       function refreshCardButtons() {
         const owned = ownedSet();
-        grid.querySelectorAll('.market-card').forEach(card => {
+        document.querySelectorAll('#market-grid .market-card, #store-grid .market-card').forEach(card => {
           const id = Number(card.dataset.capeId);
           const price = Number(card.dataset.price || 0);
           const btn = card.querySelector('.buy-btn');
@@ -3192,41 +3193,33 @@
         await loadWallet();
       }
 
-      let marketFilter = 'all';
-      function matchesFilter(cape, f) {
+      function isStoreItem(cape) {
         const name = String(cape.name || '').toLowerCase();
-        if (f === 'free') return Number(cape.price || 0) === 0;
-        if (f === 'wings') return name.includes('wing');
-        if (f === 'pets') return name.includes('pet');
-        if (f === 'capes') return !name.includes('wing') && !name.includes('pet');
-        return true;
+        return name === 'noxil cape' || name.includes('wing') || name.includes('pet') || Number(cape.price || 0) > 0;
+      }
+      function cardImage(cape, fromEndpoint) {
+        if (fromEndpoint) return API + '/market/cape/' + encodeURIComponent(cape.id);
+        if (cape.png) return cape.png.startsWith('data:') ? cape.png : 'data:image/png;base64,' + cape.png;
+        return '';
+      }
+      function renderGrid(container, items, fromEndpoint, emptyMsg) {
+        container.innerHTML = '';
+        if (!items.length) {
+          container.innerHTML = '<div class="market-card"><div class="market-cape empty">' + emptyMsg + '</div></div>';
+          return;
+        }
+        const fragment = document.createDocumentFragment();
+        items.slice(0, 12).forEach(cape => fragment.appendChild(makeCard(cape, cardImage(cape, fromEndpoint))));
+        container.appendChild(fragment);
       }
       function renderListings(list, fromEndpoint) {
         listings = list;
         useCapeEndpoint = fromEndpoint;
-        grid.innerHTML = '';
-        const filtered = list.filter(c => matchesFilter(c, marketFilter));
-        const shown = filtered.slice(0, 12);
-        if (!shown.length) {
-          const msg = marketFilter === 'pets'
-            ? 'Pets are coming soon: the server does not have pet cosmetics yet.'
-            : 'The marketplace is still empty';
-          grid.innerHTML = '<div class="market-card"><div class="market-cape empty">' + msg + '</div></div>';
-          if (capeCount) capeCount.textContent = String(list.length);
-          return;
-        }
+        const storeList = list.filter(isStoreItem);
+        const marketList = list.filter(c => !isStoreItem(c));
+        renderGrid(storeGrid, storeList, fromEndpoint, 'The store is empty right now.');
+        renderGrid(grid, marketList, fromEndpoint, 'No free community capes yet. Open the launcher Create tab to publish yours.');
         if (capeCount) capeCount.textContent = String(list.length);
-        const fragment = document.createDocumentFragment();
-        shown.forEach(cape => {
-          let imgSrc = '';
-          if (useCapeEndpoint) {
-            imgSrc = API + '/market/cape/' + encodeURIComponent(cape.id);
-          } else if (cape.png) {
-            imgSrc = cape.png.startsWith('data:') ? cape.png : 'data:image/png;base64,' + cape.png;
-          }
-          fragment.appendChild(makeCard(cape, imgSrc));
-        });
-        grid.appendChild(fragment);
         refreshCardButtons();
       }
 
@@ -3253,6 +3246,7 @@
         errBox.textContent = 'Marketplace temporarily offline';
         errCard.appendChild(errBox);
         grid.appendChild(errCard);
+        if (storeGrid) storeGrid.innerHTML = '<div class="market-card"><div class="market-cape empty">Store temporarily offline</div></div>';
         if (note) note.textContent = 'The marketplace server is not reachable right now. Try again soon.';
       }
 
@@ -3614,13 +3608,7 @@
         }
       });
 
-      document.querySelectorAll('.market-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          marketFilter = btn.dataset.filter || 'all';
-          document.querySelectorAll('.market-tab').forEach(b => b.classList.toggle('is-active', b === btn));
-          if (listings && listings.length) renderListings(listings, useCapeEndpoint);
-        });
-      });
+
 
             loadMarket();
           }
