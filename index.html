@@ -3468,32 +3468,75 @@
         refreshCardButtons();
       }
 
-      async function loadMarket() {
-        try {
-          const data = await fetchJson('/market/listings', 10000);
-          if (data && data.ok && Array.isArray(data.listings)) {
-            renderListings(data.listings, true);
-            return;
-          }
-        } catch (e) {}
-        try {
-          const data = await fetchJson('/market/state/00000000000000000000000000000000', 15000);
-          if (data && data.ok && Array.isArray(data.listings)) {
-            renderListings(data.listings, false);
-            return;
-          }
-        } catch (e) {}
-        grid.innerHTML = '';
-        const errCard = document.createElement('div');
-        errCard.className = 'market-card';
-        const errBox = document.createElement('div');
-        errBox.className = 'market-cape empty';
-        errBox.textContent = 'Marketplace temporarily offline';
-        errCard.appendChild(errBox);
-        grid.appendChild(errCard);
-        if (storeGrid) storeGrid.innerHTML = '<div class="market-card"><div class="market-cape empty">Store temporarily offline</div></div>';
-        if (note) note.textContent = 'The marketplace server is not reachable right now. Try again soon.';
+      let marketRetryTimer = null;
+      let marketFails = 0;
+      let marketLoading = false;
+
+      function showMarketConnecting() {
+        if (storeGrid) storeGrid.innerHTML = '<div class="market-card"><div class="market-cape empty">Loading the Store...</div></div>';
+        grid.innerHTML = '<div class="market-card"><div class="market-cape empty">Connecting to the marketplace...</div></div>';
+        if (note) note.textContent = 'Waking the marketplace server, this can take a few seconds.';
       }
+
+      function scheduleMarketRetry(delay) {
+        if (marketRetryTimer) clearTimeout(marketRetryTimer);
+        marketRetryTimer = setTimeout(() => { marketRetryTimer = null; loadMarket(); }, delay);
+      }
+
+      async function loadMarket() {
+        if (marketLoading) return;
+        marketLoading = true;
+        try {
+          try {
+            const data = await fetchJson('/market/listings', 45000);
+            if (data && data.ok && Array.isArray(data.listings)) {
+              marketFails = 0;
+              renderListings(data.listings, true);
+              try { localStorage.setItem('noxil_market_cache', JSON.stringify({ t: Date.now(), listings: data.listings })); } catch (e) {}
+              return;
+            }
+          } catch (e) {}
+          try {
+            const data = await fetchJson('/market/state/00000000000000000000000000000000', 45000);
+            if (data && data.ok && Array.isArray(data.listings)) {
+              marketFails = 0;
+              renderListings(data.listings, false);
+              return;
+            }
+          } catch (e) {}
+          marketFails++;
+          if (marketFails < 3) {
+            showMarketConnecting();
+          } else {
+            grid.innerHTML = '';
+            const errCard = document.createElement('div');
+            errCard.className = 'market-card';
+            const errBox = document.createElement('div');
+            errBox.className = 'market-cape empty';
+            errBox.textContent = 'Marketplace temporarily offline — retrying...';
+            errCard.appendChild(errBox);
+            grid.appendChild(errCard);
+            if (storeGrid) storeGrid.innerHTML = '<div class="market-card"><div class="market-cape empty">Store temporarily offline — retrying...</div></div>';
+            if (note) note.textContent = 'The marketplace server is waking up. It will reconnect by itself.';
+          }
+          scheduleMarketRetry(Math.min(15000, 2500 * marketFails));
+        } finally {
+          marketLoading = false;
+        }
+      }
+
+      try {
+        const cached = JSON.parse(localStorage.getItem('noxil_market_cache') || 'null');
+        if (cached && Array.isArray(cached.listings) && cached.listings.length) renderListings(cached.listings, true);
+      } catch (e) {}
+      window.addEventListener('online', () => { marketFails = 0; scheduleMarketRetry(500); });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && marketFails > 0) { marketFails = 0; scheduleMarketRetry(300); }
+      });
+      setInterval(() => {
+        if (document.hidden) return;
+        if (marketFails > 0 || !marketRetryTimer) loadMarket();
+      }, 45000);
 
       // ---------- Microsoft device-code login modal ----------
       function showStep(name) {
@@ -3849,6 +3892,7 @@
 
 
 
+      showMarketConnecting();
       loadMarket();
     })();
   </script>
