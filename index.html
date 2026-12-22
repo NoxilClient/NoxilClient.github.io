@@ -1823,7 +1823,7 @@
     #launcher .np-card strong { display: block; color: #f4f8ff; font-size: 0.86rem; margin-top: 5px; letter-spacing: -0.02em; }
     #launcher .np-panel { background: radial-gradient(circle at 50% 30%, #2b6bd1 0%, #123a78 48%, #081833 100%); position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     #launcher .np-cape { position: absolute; right: 12%; top: 26%; width: 54px; height: 118px; border: 3px solid #f5b800; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,.45); }
-    #launcher .np-cape img { width: 100%; height: 100%; object-fit: cover; object-position: 25% 40%; image-rendering: pixelated; }
+    #launcher .np-cape img { width: 100%; height: 100%; object-fit: cover; object-position: center top; image-rendering: pixelated; }
     #launcher .np-skin { width: 96px; height: 230px; position: relative; filter: drop-shadow(0 18px 24px rgba(6, 34, 64, .55)); }
     #launcher .np-skin .head { position: absolute; left: 22px; top: 0; width: 52px; height: 52px; background: linear-gradient(135deg, #eef4ff 0%, #dbe7f6 60%, #c7d8ee 100%); border: 3px solid #1a1a18; box-sizing: border-box; }
     #launcher .np-skin .torso { position: absolute; left: 18px; top: 52px; width: 60px; height: 76px; background: #15161a; border: 3px solid #0a2444; box-sizing: border-box; }
@@ -2070,7 +2070,7 @@
             <div class="leg l"></div>
             <div class="leg r"></div>
           </div>
-          <div class="np-cape"><img src="assets/capes/noxil_cape.png" alt="" /></div>
+          <div class="np-cape"><img src="assets/capes/noxil_cape_preview.png" alt="" /></div>
         </div>
       </div>
       <div class="np-feats">
@@ -2979,35 +2979,39 @@
       }
 
       function loadCapeInto(capeWrap, imgSrc) {
-        // Animated capes are vertical filmstrips (80 x 176 per frame) with a
-        // trailing NOXILMS=<delay> marker; draw them on a canvas so they move
-        // on the site too. Static capes stay a normal <img>.
+        // Animated capes are vertical filmstrips (80 x 128 per frame, old ones
+        // 80 x 176) with a trailing NOXILMS=<delay> marker: draw them on a canvas.
+        // Static atlas PNGs have FRONT left and BACK right: show only the BACK
+        // half so the design is one piece, never two cut halves.
         const probe = new Image();
         probe.crossOrigin = 'anonymous';
         probe.onload = async () => {
           const w = probe.naturalWidth, h = probe.naturalHeight;
-          if (w === 80 && h >= 352 && h % 176 === 0) {
-            let delay = 100;
+          let frameH = 0;
+          if (w === 80 && h >= 256 && h % 128 === 0) frameH = 128;
+          else if (w === 80 && h >= 352 && h % 176 === 0) frameH = 176;
+          if (frameH) {
+            let delay = 110;
             try {
               const res = await fetch(imgSrc, { cache: 'force-cache' });
               if (res.ok) {
                 const bytes = new Uint8Array(await res.arrayBuffer());
                 const tail = new TextDecoder('latin1').decode(bytes.slice(-48));
                 const m = tail.match(/NOXILMS=(\d+)/);
-                if (m) delay = Math.max(40, Math.min(1200, Number(m[1]) || 100));
+                if (m) delay = Math.max(40, Math.min(1200, Number(m[1]) || 110));
               }
             } catch (e) {}
-            const frames = Math.floor(h / 176);
+            const frames = Math.floor(h / frameH);
             const canvas = document.createElement('canvas');
-            canvas.width = 80; canvas.height = 176;
+            canvas.width = 80; canvas.height = frameH;
             canvas.className = 'pp-cape';
             canvas.setAttribute('aria-label', 'Animated cape');
             const ctx = canvas.getContext('2d');
             ctx.imageSmoothingEnabled = false;
             let frame = 0;
             const draw = () => {
-              ctx.clearRect(0, 0, 80, 176);
-              ctx.drawImage(probe, 0, frame * 176, 80, 176, 0, 0, 80, 176);
+              ctx.clearRect(0, 0, 80, frameH);
+              ctx.drawImage(probe, 0, frame * frameH, 80, frameH, 0, 0, 80, frameH);
               frame = (frame + 1) % frames;
             };
             draw();
@@ -3015,14 +3019,18 @@
             capeWrap.appendChild(canvas);
             return;
           }
-          const img = document.createElement('img');
-          img.className = 'pp-cape';
-          img.src = imgSrc;
-          img.alt = "Cape on player's back";
-          img.loading = 'lazy';
-          img.decoding = 'async';
-          img.draggable = false;
-          capeWrap.appendChild(img);
+          const canvas = document.createElement('canvas');
+          canvas.width = 160; canvas.height = 256;
+          canvas.className = 'pp-cape';
+          canvas.setAttribute('aria-label', "Cape on player's back");
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = false;
+          if (w >= 160 && w >= h) {
+            ctx.drawImage(probe, w / 2, 0, w / 2, h, 0, 0, 160, 256);
+          } else {
+            ctx.drawImage(probe, 0, 0, w, h, 0, 0, 160, 256);
+          }
+          capeWrap.appendChild(canvas);
         };
         probe.onerror = () => {
           const img = document.createElement('img');
