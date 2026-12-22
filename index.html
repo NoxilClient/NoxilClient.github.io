@@ -3218,8 +3218,8 @@
         probe.onload = async () => {
           const w = probe.naturalWidth, h = probe.naturalHeight;
           let frameH = 0;
-          if (w === 80 && h >= 256 && h % 128 === 0) frameH = 128;
-          else if (w === 80 && h >= 352 && h % 176 === 0) frameH = 176;
+          if (w === 80 && h >= 352 && h % 176 === 0 && h / 176 <= 24) frameH = 176;
+          else if (w === 80 && h >= 256 && h % 128 === 0) frameH = 128;
           if (frameH) {
             let delay = 110;
             try {
