@@ -3066,32 +3066,50 @@
           faceQuad(ex + 0.15, ey - 0.12, pr, ph, '#111111', true);
         }
         if (style === 'trex') {
-          const body = '#4cc45a', belly = '#d9f2a8', dark = '#2f8a40', spike = '#ffd84a', pink = '#ff9aa8';
-          const wag = Math.sin(t * 3.0) * 0.9;
-          // tail behind
-          block(wag * 1.8 + 2.0, 9.4, 1.6, 1.6, 2.4, body);
-          block(wag + 1.0, 10.0, 2.6, 2.6, 4.2, body);
-          // legs
-          block(-1.5, 6.2, 2.2, 3.0, 3.0, body);
-          block(1.5, 6.2, 2.2, 3.0, 3.0, body);
-          // body + belly
-          block(0, 12.5, 5.0, 5.0, 5.0, body);
-          faceQuad(0, 11.9, 3.4, 3.2, belly, true);
-          // tiny arms
-          block(-2.9, 13.7, 1.1, 1.1, 2.0, dark);
-          block(2.9, 13.7, 1.1, 1.1, 2.0, dark);
-          // big cute head
-          block(0, 20.6, 6.2, 5.2, 5.0, body);
-          block(0, 19.7, 4.0, 2.6, 2.2, body);
-          faceQuad(0, 18.5, 3.2, 0.7, belly, true);
-          // eyes + cheeks
-          eyes(1.8, 21.6, 2.1, 2.1, 1.0, 1.1);
-          faceQuad(-2.6, 20.3, 0.9, 0.6, pink, true);
-          faceQuad(2.6, 20.3, 0.9, 0.6, pink, true);
-          // golden back spikes
-          block(0, 24.8, 1.0, 1.3, 1.0, spike);
-          block(0, 15.6, 1.0, 1.2, 1.0, spike);
-          block(wag + 1.2, 13.4, 0.9, 1.0, 0.9, spike);
+          const body = '#8fbf6a', belly = '#c9dba0', dark = '#4e7a3a', stripe = '#5e8a46';
+          const eyeC = '#241a26', mouth = '#b53a3a', tongue = '#e06a6a', teeth = '#f2f2e6', claw = '#ede6c8';
+          const wag = Math.sin(t * 4.0) * 0.9;
+          // striped tail curving back
+          block(wag * 2.2 + 3.1, 4.3, 1.3, 1.3, 2.2, body);
+          block(wag * 1.6 + 2.3, 4.7, 1.9, 1.9, 2.8, body);
+          block(wag * 0.9 + 1.3, 5.2, 2.7, 2.7, 3.2, body);
+          block(wag * 0.4 + 0.5, 5.8, 3.5, 3.5, 3.4, body);
+          block(wag * 0.9 + 1.3, 5.2, 2.8, 2.8, 0.7, stripe);
+          block(wag * 1.6 + 2.3, 4.7, 2.0, 2.0, 0.6, stripe);
+          // legs, feet and little claws
+          for (const sd of [-1, 1]) {
+            block(sd * 1.6, 5.0, 2.2, 4.4, 2.6, dark);
+            block(sd * 1.6, 1.3, 2.3, 1.8, 3.6, body);
+            for (const c of [-1, 0, 1]) block(sd * 1.6 + c * 0.75, 0.8, 0.5, 0.6, 0.9, claw);
+          }
+          // body, belly and back stripes
+          block(0, 6.2, 4.6, 4.8, 5.6, body);
+          faceQuad(0, 5.4, 3.4, 3.4, belly, true);
+          block(0, 8.55, 4.8, 0.8, 0.9, stripe);
+          // tiny arms with claws
+          for (const sd of [-1, 1]) {
+            block(sd * 2.75, 6.9, 1.0, 1.1, 2.0, dark);
+            block(sd * 2.75, 6.8, 0.55, 0.5, 0.45, claw);
+          }
+          // neck + big head
+          block(0, 8.8, 3.2, 2.6, 2.6, body);
+          block(0, 11.4, 5.7, 4.9, 5.2, body);
+          block(0, 13.95, 1.6, 0.5, 3.6, stripe);
+          // upper snout
+          block(0, 11.0, 4.2, 2.2, 2.8, body);
+          block(-1.1, 11.75, 0.4, 0.4, 0.3, dark);
+          block(1.1, 11.75, 0.4, 0.4, 0.3, dark);
+          // open mouth: red inside, tongue, lower jaw and teeth
+          faceQuad(0, 9.55, 3.8, 0.8, mouth, true);
+          faceQuad(0, 9.3, 1.4, 0.4, tongue, true);
+          block(0, 8.65, 3.8, 1.0, 2.9, belly);
+          for (const tx of [-1.5, -0.5, 0.5, 1.5]) faceQuad(tx, 10.15, 0.5, 0.75, teeth, false);
+          for (const tx of [-1.1, 0, 1.1]) faceQuad(tx, 9.25, 0.45, 0.6, teeth, false);
+          // big dark eyes with a white glint
+          faceQuad(-1.8, 12.15, 2.0, 2.0, eyeC, true);
+          faceQuad(1.8, 12.15, 2.0, 2.0, eyeC, true);
+          faceQuad(-2.0, 12.65, 0.55, 0.55, '#ffffff', true);
+          faceQuad(1.6, 12.65, 0.55, 0.55, '#ffffff', true);
         } else if (style === 'cat') {
           const body = '#e08a3c', head = '#f2a65a', ear = '#8b4a1f', eye = '#3ba55d', snout = '#ffe3c2';
           const wag = Math.sin(t * 2.6) * 0.8;
