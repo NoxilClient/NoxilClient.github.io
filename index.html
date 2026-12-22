@@ -1800,13 +1800,17 @@
       background: #0b2748;
       box-shadow: 0 34px 90px rgba(6, 34, 64, 0.55), 0 0 80px rgba(245, 184, 0, 0.07);
     }
-    #launcher .np-side { background: #0d100d; border-right: 1px solid #143a66; padding: 18px 10px; display: flex; flex-direction: column; gap: 4px; }
+    #launcher .np-side { background: #0a1834; border-right: 1px solid #1b3766; padding: 18px 10px; display: flex; flex-direction: column; gap: 4px; }
     #launcher .np-logo { display: flex; align-items: center; gap: 9px; padding: 2px 8px 16px; font-weight: 800; letter-spacing: -0.02em; font-size: 0.9rem; }
     #launcher .np-logo b { color: var(--lime); }
     #launcher .np-logo i { width: 28px; height: 28px; border-radius: 6px; background: var(--lime); display: inline-flex; align-items: center; justify-content: center; color: #1a1404; font-style: normal; font-size: 0.75rem; }
     #launcher .np-item { padding: 8px 10px; font-size: 0.68rem; letter-spacing: 0.1em; font-weight: 700; color: #a9c2de; border-radius: 4px; }
     #launcher .np-item.on { background: var(--lime); color: #1a1404; }
-    #launcher .np-main { padding: 26px 28px; position: relative; }
+    #launcher .np-main { padding: 26px 28px; position: relative; background: linear-gradient(140deg, #102a55 0%, #174a97 55%, #2367c9 100%); }
+    #launcher .np-h { color: #fff; }
+    #launcher .np-eye { color: #ffd84a; }
+    #launcher .np-launch { border-radius: 0; }
+    #launcher .np-inst { border-radius: 0; background: #0e2547; border-color: #28528c; }
     #launcher .np-eye { color: var(--lime); font-size: 0.6rem; letter-spacing: 0.18em; font-weight: 800; }
     #launcher .np-h { font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.02; font-weight: 800; letter-spacing: -0.04em; margin: 10px 0 8px; color: #f4f8ff; }
     #launcher .np-sub { color: #9db9d6; font-size: 0.78rem; margin-bottom: 18px; }
@@ -1814,10 +1818,12 @@
     #launcher .np-launch { background: var(--lime); color: #1a1404; font-weight: 800; font-size: 0.72rem; letter-spacing: 0.06em; padding: 10px 16px; border-radius: 4px; }
     #launcher .np-inst { background: #0f3058; border: 1px solid #1a4a7c; color: #f4f8ff; font-size: 0.7rem; padding: 10px 12px; border-radius: 4px; }
     #launcher .np-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    #launcher .np-card { background: #11355f; border: 1px solid #163f6e; border-radius: 4px; padding: 10px 12px; }
+    #launcher .np-card { background: #12305c; border: 1px solid #22497f; border-radius: 0; padding: 10px 12px; }
     #launcher .np-card small { display: block; color: #7d9bb9; font-size: 0.55rem; letter-spacing: 0.12em; font-weight: 800; }
     #launcher .np-card strong { display: block; color: #f4f8ff; font-size: 0.86rem; margin-top: 5px; letter-spacing: -0.02em; }
-    #launcher .np-panel { background: linear-gradient(90deg, #0b2748 0%, #2a4a0a 40%, #f5b800 100%); position: relative; display: flex; align-items: center; justify-content: center; }
+    #launcher .np-panel { background: radial-gradient(circle at 50% 30%, #2b6bd1 0%, #123a78 48%, #081833 100%); position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    #launcher .np-cape { position: absolute; right: 12%; top: 26%; width: 54px; height: 118px; border: 3px solid #f5b800; overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,.45); }
+    #launcher .np-cape img { width: 100%; height: 100%; object-fit: cover; object-position: 25% 40%; image-rendering: pixelated; }
     #launcher .np-skin { width: 96px; height: 230px; position: relative; filter: drop-shadow(0 18px 24px rgba(6, 34, 64, .55)); }
     #launcher .np-skin .head { position: absolute; left: 22px; top: 0; width: 52px; height: 52px; background: linear-gradient(135deg, #eef4ff 0%, #dbe7f6 60%, #c7d8ee 100%); border: 3px solid #1a1a18; box-sizing: border-box; }
     #launcher .np-skin .torso { position: absolute; left: 18px; top: 52px; width: 60px; height: 76px; background: #15161a; border: 3px solid #0a2444; box-sizing: border-box; }
@@ -1850,6 +1856,8 @@
       font-family: 'Minecraft Ten', 'Poppins', sans-serif !important;
       letter-spacing: 0.03em;
     }
+
+    .market-tab.is-active { background: linear-gradient(180deg, #ffe27a, #f5b800) !important; color: #1a1404 !important; border-color: #ffd84a !important; }
   </style>
 </head>
 <body>
@@ -1865,14 +1873,15 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#ecosystem">Features</a>
-        <a href="#marketplace">Marketplace</a>
+        <a href="#store">Store</a>
+      <a href="#marketplace">Marketplace</a>
         <a href="#news">News</a>
         <a href="#benchmark">Benchmark</a>
         <a href="https://discord.gg/tbjp5JtMVu" target="_blank" rel="noopener noreferrer">Discord</a>
       </nav>
 
       <div class="nav-cta">
-        <a href="#marketplace" class="nav-online" title="Players online right now"><span class="online-dot"></span><span id="nav-online-count">—</span> online</a>
+        <a href="#store" class="nav-online" title="Players online right now"><span class="online-dot"></span><span id="nav-online-count">—</span> online</a>
         <button id="admin-btn" class="btn-outline admin-btn" type="button" hidden>Admin</button>
         <button id="auth-btn" class="btn-outline auth-btn" type="button"><span class="ms-logo"><span></span><span></span><span></span><span></span></span> Sign in</button>
         <button id="account-chip" class="account-chip" type="button" hidden><span class="acc-avatar" id="acc-avatar">?</span><span id="account-name">Player</span><span class="acc-coins" id="account-coins">0 coins</span></button>
@@ -2018,39 +2027,38 @@
     <section id="launcher" class="section reveal">
       <div class="section-head">
         <div>
-          <div class="eyebrow">The New Noxil Launcher</div>
-          <h2 class="section-title">Dark. Fast. Built for gamers.</h2>
+          <div class="eyebrow">The Noxil Launcher</div>
+          <h2 class="section-title">Blue steel. Gold light. Zero clutter.</h2>
         </div>
         <p class="section-note">
-          The new launcher uses our neon-lime dark theme, a full 3D skin preview that follows your account, a draggable HUD editor and one-click Bedrock support.
+          The real launcher: blue gradient, dark blue sidebar, gold Noxil logo and one yellow LAUNCH button. Pick a version, pick a profile, press LAUNCH. Cosmetics, Marketplace and free Noxil Cape are one click away.
         </p>
       </div>
       <div class="np-window" aria-hidden="true">
         <div class="np-side">
-          <div class="np-logo"><i>&#10022;</i><span>NOXIL<b>CLIENT</b></span></div>
+          <div class="np-logo"><img src="assets/wordmark.png" alt="Noxil" style="height:22px;width:auto;display:block;" /></div>
           <div class="np-item on">PLAY</div>
-          <div class="np-item">INSTANCES</div>
           <div class="np-item">VERSIONS</div>
-          <div class="np-item">SERVERS</div>
           <div class="np-item">MODS</div>
           <div class="np-item">SHADERS</div>
           <div class="np-item">RESOURCE PACKS</div>
+          <div class="np-item">COSMETICS</div>
           <div class="np-item">SKINS</div>
-          <div class="np-item">CONSOLE</div>
           <div class="np-item">SETTINGS</div>
         </div>
         <div class="np-main">
-          <div class="np-eye">READY TO LAUNCH</div>
-          <div class="np-h">Faster. Lighter.<br>Deadlier.</div>
-          <div class="np-sub">Performance without limits. Flexibility without compromise.</div>
+          <div class="np-eye">READY TO PLAY</div>
+          <div class="np-h">NOXIL<br>CLIENT</div>
+          <div class="np-sub">Noxil Client 26.3 &bull; Fabric</div>
           <div class="np-row">
-            <span class="np-launch">&#9889; LAUNCH GAME</span>
-            <span class="np-inst">26.3 &bull; Fabric &#9662;</span>
+            <span class="np-inst">Version &nbsp; 26.3 &#9662;</span>
+            <span class="np-inst">Profile &nbsp; TTMMario &#9662;</span>
           </div>
+          <div class="np-row"><span class="np-launch">&#9654; LAUNCH</span></div>
           <div class="np-cards">
-            <div class="np-card"><small>VERSIONS</small><strong>Fabric 26.3</strong></div>
-            <div class="np-card"><small>MODS</small><strong>18 active</strong></div>
-            <div class="np-card"><small>SHADERS</small><strong>Ready</strong></div>
+            <div class="np-card"><small>FREE CAPE</small><strong>Noxil Cape</strong></div>
+            <div class="np-card"><small>COSMETICS</small><strong>Wings &amp; Capes</strong></div>
+            <div class="np-card"><small>STORE</small><strong>Coins or Card</strong></div>
           </div>
         </div>
         <div class="np-panel">
@@ -2062,12 +2070,13 @@
             <div class="leg l"></div>
             <div class="leg r"></div>
           </div>
+          <div class="np-cape"><img src="assets/capes/noxil_cape.png" alt="" /></div>
         </div>
       </div>
       <div class="np-feats">
-        <div class="np-feat"><strong>Full 3D skin preview</strong><span>Base layer, hat and jacket layers, HD skins. It refreshes automatically when you change your skin.</span></div>
-        <div class="np-feat"><strong>Bedrock Click GUI</strong><span>Press K in game: neon HUD, Keystrokes, FPS graph, Edit HUD and FPS Boost. It does not open while you type in chat.</span></div>
-        <div class="np-feat"><strong>Windows, Linux, macOS, Android</strong><span>Same account, same instances, same look on every device. Built automatically from GitHub.</span></div>
+        <div class="np-feat"><strong>Minecraft-style ClickGUI</strong><span>Square corners, stone-grey panels and gold accent in 26.3, 1.21.11 and 1.8.9. No rounded cards.</span></div>
+        <div class="np-feat"><strong>Free Noxil Cape</strong><span>Claim the gold-on-blue Noxil Cape for 0 coins. Buy capes and Wings with Noxil Coins, or pay with real money on this site.</span></div>
+        <div class="np-feat"><strong>No INSTANCES tab</strong><span>The old list is gone. The Version dropdown sits right on the home screen, with Versions, Mods, Shaders and Resource Packs in the sidebar.</span></div>
       </div>
     </section>
 
@@ -2175,6 +2184,55 @@
     </section>
 
     <!-- Live Marketplace Section -->
+
+    <!-- Cosmetics Store with real-money checkout -->
+    <section id="store" class="section reveal">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Noxil Cosmetics Store</div>
+          <h2 class="section-title">Pay with Coins or with your card.</h2>
+        </div>
+        <p class="section-note">
+          Cosmetics for Noxil Client. Pay with Noxil Coins you already own, or pay with real money using a credit or debit card. Card payments are processed by Stripe and talk to the Noxil store server.
+        </p>
+      </div>
+
+      <div class="store-packs" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px">
+        <article class="market-card" style="padding:18px">
+          <div class="market-meta"><strong>Starter Pack</strong><span class="market-price">1,000 Coins</span></div>
+          <p style="color:var(--text-dim);font-size:0.84rem;margin:8px 0 14px">Top up your Noxil Coins wallet with your card.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong style="font-size:1.15rem;color:#fff">&euro;4.99</strong>
+            <button type="button" class="buy-btn" data-checkout="coins:1000:4.99">Pay with card</button>
+          </div>
+        </article>
+        <article class="market-card" style="padding:18px;border-color:rgba(245,184,0,.55)">
+          <div class="market-meta"><strong>Pro Pack</strong><span class="market-price">5,000 Coins</span></div>
+          <p style="color:var(--text-dim);font-size:0.84rem;margin:8px 0 14px">Best for Wings and premium capes. Extra bonus coins included.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong style="font-size:1.15rem;color:#fff">&euro;19.99</strong>
+            <button type="button" class="buy-btn" data-checkout="coins:5000:19.99">Pay with card</button>
+          </div>
+        </article>
+        <article class="market-card" style="padding:18px">
+          <div class="market-meta"><strong>Elite Pack</strong><span class="market-price">15,000 Coins</span></div>
+          <p style="color:var(--text-dim);font-size:0.84rem;margin:8px 0 14px">The full cosmetics collection, with the biggest coin bonus.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <strong style="font-size:1.15rem;color:#fff">&euro;49.99</strong>
+            <button type="button" class="buy-btn" data-checkout="coins:15000:49.99">Pay with card</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="store-includes" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;color:var(--text-dim);font-size:0.82rem">
+        <span class="np-inst">Capes (Coins)</span>
+        <span class="np-inst">Wings (Coins, visible on elytra)</span>
+        <span class="np-inst">Pets (coming soon)</span>
+        <span class="np-inst">Free Noxil Cape</span>
+        <span class="np-inst">Visa &bull; Mastercard &bull; Amex via Stripe</span>
+      </div>
+    </section>
+
     <section id="marketplace" class="section reveal">
       <div class="section-head">
         <div>
@@ -2197,6 +2255,13 @@
         <button class="ma-logout" id="ma-logout" type="button">Sign out</button>
       </div>
 
+      <div class="market-tabs" id="market-tabs" style="display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+        <button type="button" class="buy-btn market-tab is-active" data-filter="all">All</button>
+        <button type="button" class="buy-btn market-tab" data-filter="free">Free cape</button>
+        <button type="button" class="buy-btn market-tab" data-filter="capes">Capes</button>
+        <button type="button" class="buy-btn market-tab" data-filter="wings">Wings</button>
+        <button type="button" class="buy-btn market-tab" data-filter="pets">Pets</button>
+      </div>
       <div class="market-grid" id="market-grid" style="margin-top:18px">
         <div class="market-skeleton"></div>
         <div class="market-skeleton"></div>
@@ -2398,6 +2463,30 @@
         <p>Latest gifts sent from this dashboard.</p>
         <div class="admin-list" id="admin-grants"><div class="admin-empty">No grants yet.</div></div>
       </div>
+    </div>
+  </div>
+
+  <div class="auth-modal" id="checkout-modal" hidden>
+    <div class="auth-backdrop" id="checkout-backdrop"></div>
+    <div class="auth-dialog" role="dialog" aria-modal="true" aria-label="Card checkout" style="max-width:440px">
+      <button class="auth-close" id="checkout-close" type="button" aria-label="Close">&#10005;</button>
+      <h3>Pay with your card</h3>
+      <p id="checkout-summary" style="color:var(--text-dim);font-size:0.86rem">Secure checkout</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <input class="admin-input" id="co-email" type="email" placeholder="Email for the receipt" autocomplete="email" />
+        <input class="admin-input" id="co-card" type="text" inputmode="numeric" placeholder="Card number" autocomplete="cc-number" maxlength="23" />
+        <div style="display:flex;gap:10px">
+          <input class="admin-input" id="co-exp" type="text" placeholder="MM / YY" autocomplete="cc-exp" maxlength="7" style="flex:1" />
+          <input class="admin-input" id="co-cvc" type="text" inputmode="numeric" placeholder="CVC" autocomplete="cc-csc" maxlength="4" style="flex:1" />
+        </div>
+        <input class="admin-input" id="co-name" type="text" placeholder="Name on card" autocomplete="cc-name" />
+      </div>
+      <div class="auth-actions" style="margin-top:16px">
+        <button class="auth-primary" id="co-pay" type="button">Pay now</button>
+        <button class="auth-secondary" id="co-cancel" type="button">Cancel</button>
+      </div>
+      <p class="auth-status" id="co-status"></p>
+      <p style="font-size:0.7rem;color:var(--text-mute);margin-top:8px">Card data is sent to the Noxil store server, never stored on this page. Real charges need Stripe keys on the backend.</p>
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
@@ -3047,6 +3136,17 @@
           onCardAction(cape, buyBtn);
         });
         actions.appendChild(buyBtn);
+        const cardBtn = document.createElement('button');
+        cardBtn.type = 'button';
+        cardBtn.className = 'buy-btn';
+        cardBtn.style.marginLeft = '6px';
+        cardBtn.textContent = 'Pay with card';
+        cardBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!account) { openModal('start'); return; }
+          openCheckout({ type: 'cosmetic', cape, amount: cape.price === 0 ? 'Free' : (cape.price + ' coins') });
+        });
+        actions.appendChild(cardBtn);
 
         card.appendChild(preview);
         card.appendChild(meta);
@@ -3084,14 +3184,27 @@
         await loadWallet();
       }
 
+      let marketFilter = 'all';
+      function matchesFilter(cape, f) {
+        const name = String(cape.name || '').toLowerCase();
+        if (f === 'free') return Number(cape.price || 0) === 0;
+        if (f === 'wings') return name.includes('wing');
+        if (f === 'pets') return name.includes('pet');
+        if (f === 'capes') return !name.includes('wing') && !name.includes('pet');
+        return true;
+      }
       function renderListings(list, fromEndpoint) {
         listings = list;
         useCapeEndpoint = fromEndpoint;
         grid.innerHTML = '';
-        const shown = list.slice(0, 12);
+        const filtered = list.filter(c => matchesFilter(c, marketFilter));
+        const shown = filtered.slice(0, 12);
         if (!shown.length) {
-          grid.innerHTML = '<div class="market-card"><div class="market-cape empty">The marketplace is still empty</div></div>';
-          if (capeCount) capeCount.textContent = '0';
+          const msg = marketFilter === 'pets'
+            ? 'Pets are coming soon: the server does not have pet cosmetics yet.'
+            : 'The marketplace is still empty';
+          grid.innerHTML = '<div class="market-card"><div class="market-cape empty">' + msg + '</div></div>';
+          if (capeCount) capeCount.textContent = String(list.length);
           return;
         }
         if (capeCount) capeCount.textContent = String(list.length);
@@ -3434,6 +3547,73 @@
         const io = new IntersectionObserver((entries) => {
           if (entries.some(en => en.isIntersecting)) {
             io.disconnect();
+      
+      // ---- Card checkout (real money) : talks to the Noxil store server ----
+      let checkoutState = null;
+      const coModal = document.getElementById('checkout-modal');
+      function openCheckout(item) {
+        checkoutState = item;
+        const label = item.type === 'coins'
+          ? item.coins + ' Noxil Coins'
+          : (item.cape ? item.cape.name : 'Cosmetic');
+        const price = item.amount || (item.cape ? 'item price' : '');
+        document.getElementById('checkout-summary').textContent = 'Buying: ' + label + (price ? ' — ' + price : '');
+        document.getElementById('co-status').textContent = '';
+        coModal.hidden = false;
+      }
+      function closeCheckout() { coModal.hidden = true; checkoutState = null; }
+      document.getElementById('checkout-close').addEventListener('click', closeCheckout);
+      document.getElementById('checkout-backdrop').addEventListener('click', closeCheckout);
+      document.getElementById('co-cancel').addEventListener('click', closeCheckout);
+      document.querySelectorAll('[data-checkout]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const parts = btn.dataset.checkout.split(':');
+          openCheckout({ type: 'coins', coins: Number(parts[1]), amount: '€' + parts[2] });
+        });
+      });
+      document.getElementById('co-pay').addEventListener('click', async () => {
+        if (!checkoutState) return;
+        if (!account) { closeCheckout(); openModal('start'); return; }
+        const status = document.getElementById('co-status');
+        const num = document.getElementById('co-card').value.replace(/\s+/g, '');
+        const exp = document.getElementById('co-exp').value.trim();
+        const cvc = document.getElementById('co-cvc').value.trim();
+        const name = document.getElementById('co-name').value.trim();
+        const email = document.getElementById('co-email').value.trim();
+        if (num.length < 12 || !/^\d+$/.test(num)) { status.textContent = 'Enter a valid card number.'; return; }
+        if (!/^\d{2}\s*\/\s*\d{2}$/.test(exp)) { status.textContent = 'Enter the expiry date as MM/YY.'; return; }
+        if (!/^\d{3,4}$/.test(cvc)) { status.textContent = 'Enter the CVC.'; return; }
+        if (!name) { status.textContent = 'Enter the name on the card.'; return; }
+        status.textContent = 'Contacting the store server...';
+        const payload = {
+          uuid: account.uuid, email, nameOnCard: name, exp, cvc,
+          last4: num.slice(-4),
+          item: checkoutState.type === 'coins'
+            ? { kind: 'coins', coins: checkoutState.coins, amount: checkoutState.amount }
+            : { kind: 'cosmetic', capeId: Number(checkoutState.cape.id), name: checkoutState.cape.name },
+        };
+        try {
+          const res = await postJson('/store/checkout', payload);
+          if (res && res.ok) {
+            status.textContent = res.message || 'Payment approved. Your item is on your account.';
+            showToast('Payment approved!');
+            await loadWallet();
+          } else {
+            status.textContent = (res && res.error) || 'The store server refused the payment.';
+          }
+        } catch (err) {
+          status.textContent = 'The Noxil store server is not active yet. Card payments need the Stripe keys on the backend, so no charge was made.';
+        }
+      });
+
+      document.querySelectorAll('.market-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          marketFilter = btn.dataset.filter || 'all';
+          document.querySelectorAll('.market-tab').forEach(b => b.classList.toggle('is-active', b === btn));
+          if (listings && listings.length) renderListings(listings, useCapeEndpoint);
+        });
+      });
+
             loadMarket();
           }
         }, { rootMargin: '300px' });
