@@ -1867,6 +1867,212 @@
     }
 
     .market-tab.is-active { background: linear-gradient(180deg, #ffe27a, #f5b800) !important; color: #1a1404 !important; border-color: #ffd84a !important; }
+
+    /* ===== 2026 PINK GLASS REVAMP (matches the new Cookie-style launcher) ===== */
+    :root {
+      --bg: #1a0812;
+      --surface: rgba(62, 20, 38, 0.66);
+      --surface-strong: rgba(78, 24, 46, 0.9);
+      --border: rgba(255, 190, 212, 0.2);
+      --border-hover: rgba(255, 122, 168, 0.75);
+      --text: #fff6f9;
+      --text-dim: #e7bccb;
+      --text-mute: #b58c9b;
+      --emerald: #ff5c8f;
+      --sky: #ff8fb4;
+      --rose: #ffd0de;
+      --lime: #ff5c8f;
+      --lime-soft: #ff86ad;
+      --ink: #2a0714;
+    }
+    body { background: #1a0812 !important; }
+    body::before {
+      background:
+        radial-gradient(900px 620px at 78% -10%, rgba(255, 84, 136, 0.30), transparent 65%),
+        radial-gradient(760px 520px at -8% 24%, rgba(255, 128, 160, 0.20), transparent 62%),
+        radial-gradient(700px 560px at 55% 105%, rgba(120, 24, 66, 0.55), transparent 65%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        #1a0812 !important;
+      background-size: auto, auto, auto, 44px 44px, 44px 44px, auto !important;
+    }
+    header {
+      background: rgba(36, 10, 22, 0.72) !important;
+      border-bottom: 1px solid rgba(255, 180, 205, 0.16) !important;
+      backdrop-filter: blur(22px) saturate(1.3) !important;
+    }
+    .nav-links a { color: #e7bccb !important; }
+    .nav-links a:hover { color: #ff7aa8 !important; }
+    .brand-title { color: #fff6f9 !important; }
+    .brand-title span { color: #ff7aa8 !important; }
+    .btn-white, .cta-hero-primary, .dl-btn, .auth-primary {
+      background: linear-gradient(135deg, #ff8db3 0%, #ff4d8d 55%, #e62e6f 100%) !important;
+      color: #fff !important;
+      border: 0 !important;
+      border-radius: 999px !important;
+      box-shadow: 0 10px 30px rgba(255, 77, 141, 0.38) !important;
+      text-transform: none !important;
+      letter-spacing: 0.01em !important;
+    }
+    .btn-white:hover, .cta-hero-primary:hover, .dl-card:hover .dl-btn, .auth-primary:hover {
+      background: linear-gradient(135deg, #ffa3c2 0%, #ff5c98 55%, #f13a7a 100%) !important;
+      color: #fff !important;
+      box-shadow: 0 14px 40px rgba(255, 77, 141, 0.5) !important;
+    }
+    .btn-outline, .cta-hero-secondary, .auth-secondary {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 190, 212, 0.24) !important;
+      color: #fff6f9 !important;
+      border-radius: 999px !important;
+    }
+    .btn-outline:hover, .cta-hero-secondary:hover, .auth-secondary:hover {
+      border-color: #ff7aa8 !important;
+      color: #ffd0de !important;
+      background: rgba(255, 122, 168, 0.14) !important;
+    }
+    .status-pill {
+      background: rgba(255, 255, 255, 0.07) !important;
+      border: 1px solid rgba(255, 190, 212, 0.22) !important;
+      color: #ffd0de !important;
+      border-radius: 999px !important;
+    }
+    .status-pill .pulse { background: #ff5c8f !important; box-shadow: 0 0 12px #ff5c8f !important; }
+    .status-pill .online-part { color: #ffb3cd !important; }
+    .muted-grad {
+      background: linear-gradient(92deg, #ffffff 0%, #ffc2d8 45%, #ff5c8f 100%) !important;
+      -webkit-background-clip: text !important;
+      background-clip: text !important;
+      color: transparent !important;
+    }
+    .hero-sub { color: #e7bccb !important; }
+    .hero-sub strong { color: #fff6f9 !important; }
+    .stat-box, .market-account, .market-card, .news-card, .bench-card, .lp-launch-bar, #launcher .np-feat, .dl-card, .auth-dialog {
+      background: linear-gradient(165deg, rgba(86, 26, 48, 0.78), rgba(34, 10, 22, 0.88)) !important;
+      border: 1px solid rgba(255, 190, 212, 0.16) !important;
+      border-radius: 20px !important;
+      backdrop-filter: blur(14px);
+    }
+    .stat-box::before { background: linear-gradient(180deg, #ff8db3, #ff3d77) !important; width: 4px; }
+    .stat-box strong { color: #fff6f9 !important; }
+    .stat-box span { color: #dcb3c4 !important; }
+    .launcher-preview {
+      background: linear-gradient(160deg, rgba(92, 26, 50, 0.86), rgba(38, 10, 24, 0.94)) !important;
+      border: 1px solid rgba(255, 190, 212, 0.2) !important;
+      border-radius: 30px !important;
+      box-shadow: 0 34px 90px rgba(20, 4, 12, 0.65), 0 0 90px rgba(255, 77, 141, 0.18) !important;
+      backdrop-filter: blur(18px);
+    }
+    .lp-header { border-bottom: 1px solid rgba(255, 190, 212, 0.14); }
+    .lp-badge {
+      background: rgba(255, 122, 168, 0.16) !important;
+      border: 1px solid rgba(255, 122, 168, 0.5) !important;
+      color: #ffc2d8 !important;
+      border-radius: 999px !important;
+    }
+    .ver-option { border-radius: 18px !important; background: rgba(255, 255, 255, 0.05) !important; border: 1px solid rgba(255, 190, 212, 0.14) !important; }
+    .ver-option.selected { border-color: #ff7aa8 !important; background: rgba(255, 122, 168, 0.16) !important; box-shadow: 0 0 0 1px rgba(255, 122, 168, 0.4), 0 10px 30px rgba(255, 77, 141, 0.2) !important; }
+    .ver-status { color: #ffc2d8 !important; }
+    .shield-chip, .np-inst { background: rgba(255, 255, 255, 0.06) !important; border: 1px solid rgba(255, 190, 212, 0.18) !important; border-radius: 14px !important; color: #fff6f9 !important; }
+    .shield-icon { background: rgba(255, 122, 168, 0.18) !important; color: #ffc2d8 !important; border-radius: 12px !important; }
+    .eyebrow { color: #ff8fb4 !important; letter-spacing: 0.16em !important; }
+    .section-title { color: #fff6f9 !important; }
+    .section-note { color: #dcb3c4 !important; }
+    .market-live {
+      background: rgba(86, 26, 48, 0.6) !important;
+      border: 1px solid rgba(255, 190, 212, 0.2) !important;
+      color: #ffd0de !important;
+      border-radius: 999px !important;
+    }
+    .market-cape {
+      background: radial-gradient(circle at 50% 42%, rgba(255, 122, 168, 0.24), transparent 65%), linear-gradient(160deg, rgba(92, 28, 52, 0.78), rgba(36, 10, 24, 0.92)) !important;
+      border: 1px solid rgba(255, 190, 212, 0.16) !important;
+      border-radius: 18px !important;
+    }
+    .news-card:hover, .market-card:hover { border-color: rgba(255, 122, 168, 0.65) !important; transform: translateY(-4px); box-shadow: 0 18px 46px rgba(20, 4, 12, 0.5); }
+    .market-meta strong { color: #fff6f9; }
+    .market-price { color: #ffc2d8 !important; }
+    .market-author { color: #b58c9b !important; }
+    .buy-btn {
+      border-radius: 999px !important;
+      background: linear-gradient(135deg, #ff8db3, #ff3d7c) !important;
+      border: 0 !important;
+      color: #fff !important;
+      box-shadow: 0 8px 22px rgba(255, 77, 141, 0.3);
+    }
+    .buy-btn:hover { box-shadow: 0 10px 28px rgba(255, 77, 141, 0.5) !important; }
+    .buy-btn.owned { background: rgba(255, 122, 168, 0.18) !important; color: #ffd0de !important; }
+    .buy-btn.equipped { background: rgba(34, 197, 94, 0.16) !important; color: #b6ffd0 !important; }
+    .account-chip { border: 1px solid rgba(255, 122, 168, 0.45) !important; background: rgba(255, 122, 168, 0.14) !important; border-radius: 999px !important; }
+    .acc-avatar { background: linear-gradient(135deg, #ff8db3, #ff3d77) !important; border-radius: 999px !important; }
+    .market-account { border: 1px solid rgba(255, 122, 168, 0.35) !important; }
+    .ma-wallet, .acc-coins { color: #ffc2d8 !important; }
+    .steve-hint { color: #b58c9b !important; }
+    .pp-shadow { background: radial-gradient(ellipse, rgba(255, 122, 168, 0.32), transparent 70%) !important; }
+    .pp-wings, .pp-pet { filter: drop-shadow(0 10px 14px rgba(30, 4, 14, 0.55)) !important; }
+    .bench-bar > span, .bench-fill { background: linear-gradient(90deg, #ff8db3, #ff3d77) !important; }
+    .news-pill { background: rgba(255, 122, 168, 0.16) !important; color: #ffd0de !important; border: 1px solid rgba(255, 122, 168, 0.4) !important; border-radius: 999px !important; }
+    .news-pill.alt { background: rgba(255, 255, 255, 0.07) !important; color: #fff6f9 !important; border-color: rgba(255, 190, 212, 0.22) !important; }
+    footer { border-top: 1px solid rgba(255, 190, 212, 0.14) !important; color: #b58c9b !important; }
+    footer a { color: #e7bccb !important; }
+    footer a:hover { color: #ff7aa8 !important; }
+    ::selection { background: #ff5c8f !important; color: #fff !important; }
+    ::-webkit-scrollbar-track { background: #180711 !important; }
+    ::-webkit-scrollbar-thumb { background: #6a2244 !important; border: 2px solid #180711 !important; }
+    ::-webkit-scrollbar-thumb:hover { background: #ff5c8f !important; }
+    .auth-backdrop { background: rgba(18, 4, 10, 0.82) !important; }
+    .auth-dialog { border: 1px solid rgba(255, 122, 168, 0.4) !important; box-shadow: 0 30px 80px rgba(10, 2, 6, 0.8), 0 0 60px rgba(255, 77, 141, 0.2) !important; }
+    .store-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+    .store-filter-bar span { padding: 7px 14px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; color: #ffd0de; background: rgba(255, 122, 168, 0.14); border: 1px solid rgba(255, 122, 168, 0.35); }
+    .store-filter-bar span.on { background: linear-gradient(135deg, #ff8db3, #ff3d77); color: #fff; border-color: transparent; }
+    /* New Cookie-style launcher showcase */
+    #launcher .np-window {
+      display: grid !important;
+      grid-template-columns: 1.05fr 0.95fr !important;
+      min-height: 440px !important;
+      border: 1px solid rgba(255, 190, 212, 0.22) !important;
+      border-radius: 34px !important;
+      overflow: hidden !important;
+      background: linear-gradient(150deg, rgba(96, 28, 52, 0.92), rgba(44, 12, 28, 0.96)) !important;
+      box-shadow: 0 40px 100px rgba(12, 2, 8, 0.7), 0 0 110px rgba(255, 77, 141, 0.2) !important;
+      position: relative;
+      padding: 34px 36px 30px;
+      gap: 24px;
+    }
+    #launcher .np-side { display: none !important; }
+    #launcher .np-main {
+      background: transparent !important;
+      padding: 22px 10px !important;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px;
+    }
+    #launcher .np-title { font-family: 'Minecraft Ten', 'Poppins', sans-serif; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; color: #ff5f93; text-shadow: 0 6px 0 rgba(120, 16, 56, 0.7), 0 0 34px rgba(255, 95, 147, 0.55); letter-spacing: 0.02em; }
+    #launcher .np-ver { display: inline-flex; align-items: center; gap: 14px; padding: 8px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 190, 212, 0.2); color: #ffd0de; font-size: 0.78rem; font-weight: 700; }
+    #launcher .np-arrow { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; background: rgba(255, 122, 168, 0.2); color: #fff; font-size: 1rem; line-height: 1; }
+    #launcher .np-launch { background: linear-gradient(135deg, #ff9cc0 0%, #ff4d8d 50%, #e62e6f 100%) !important; color: #fff !important; font-weight: 800 !important; font-size: 1.05rem !important; letter-spacing: 0.01em !important; padding: 16px 70px !important; border-radius: 999px !important; box-shadow: 0 14px 40px rgba(255, 77, 141, 0.5) !important; }
+    #launcher .np-nav { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(30, 8, 18, 0.72); border: 1px solid rgba(255, 190, 212, 0.16); margin-top: 6px; }
+    #launcher .np-nav span { padding: 8px 20px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; color: #d9aebe; }
+    #launcher .np-nav span.on { background: linear-gradient(135deg, #ff9cc0, #ff3d7c); color: #fff; box-shadow: 0 6px 18px rgba(255, 77, 141, 0.45); }
+    #launcher .np-panel {
+      background: radial-gradient(circle at 50% 42%, rgba(255, 122, 168, 0.22), transparent 65%), rgba(255, 255, 255, 0.035) !important;
+      border: 1px solid rgba(255, 190, 212, 0.14) !important;
+      border-radius: 26px !important;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+      padding: 22px !important;
+    }
+    #launcher .np-tabs { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(30, 8, 18, 0.72); border: 1px solid rgba(255, 190, 212, 0.16); }
+    #launcher .np-tabs span { padding: 7px 14px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; color: #d9aebe; }
+    #launcher .np-tabs span.on { background: linear-gradient(135deg, #ff9cc0, #ff3d7c); color: #fff; }
+    #launcher .np-locker { display: flex; align-items: flex-end; justify-content: center; gap: 18px; }
+    #launcher .np-locker .np-skin { filter: drop-shadow(0 18px 24px rgba(10, 2, 8, 0.6)); }
+    #launcher .np-locker .np-skin .head { background: linear-gradient(135deg, #f4f7ff 0%, #dbe4f6 60%, #c2d2ee 100%); border: 3px solid #1c1424; }
+    #launcher .np-locker .np-skin .torso { background: #22202c; border: 3px solid #1c1424; }
+    #launcher .np-locker .np-skin .arm { background: #201e2a; border: 3px solid #1c1424; }
+    #launcher .np-locker .np-skin .leg { background: #1c1a26; border: 3px solid #1c1424; }
+    #launcher .np-pet { width: 84px; height: 104px; border-radius: 18px; position: relative; background: linear-gradient(160deg, #9aa0ac, #6b7080); border: 3px solid #1c1424; box-shadow: 0 14px 28px rgba(10, 2, 8, 0.55); }
+    #launcher .np-pet::before { content: ""; position: absolute; left: 14px; right: 14px; top: 8px; height: 18px; border-radius: 9px; background: #f4f4f6; }
+    #launcher .np-pet::after { content: ""; position: absolute; left: 22px; top: 30px; width: 14px; height: 14px; background: #1c1a24; border-radius: 4px; box-shadow: 24px 0 0 #1c1a24; }
+    #launcher .np-cape-preview { position: absolute; right: 10%; top: 24%; width: 54px; height: 120px; border-radius: 8px; border: 2px solid #f5c74a; background: repeating-linear-gradient(45deg, #14121c 0 10px, #1c1826 10px 20px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5); overflow: hidden; }
+    #launcher .np-cape-preview::after { content: ""; position: absolute; left: 50%; top: 22%; width: 5px; height: 56%; transform: translateX(-50%); background: linear-gradient(180deg, #ffe896, #f5c74a, #b07c1e); }
+    #launcher .np-feats { margin-top: 18px; }
   </style>
 </head>
 <body>
@@ -2037,40 +2243,28 @@
       <div class="section-head">
         <div>
           <div class="eyebrow">The Noxil Launcher</div>
-          <h2 class="section-title">Blue steel. Gold light. Zero clutter.</h2>
+          <h2 class="section-title">Soft pink glass. Smooth motion. Zero clutter.</h2>
         </div>
         <p class="section-note">
-          The real launcher: blue gradient, dark blue sidebar, gold Noxil logo and one yellow LAUNCH button. Pick a version, pick a profile, press LAUNCH. Cosmetics, Marketplace and free Noxil Cape are one click away.
+          The redesigned launcher: rounded rose glass window, smooth page transitions, one big pink Launch button and three tabs — Home, Locker and Settings. Switch between Java and Bedrock with the arrows, and open the Marketplace right inside the Locker.
         </p>
       </div>
       <div class="np-window" aria-hidden="true">
-        <div class="np-side">
-          <div class="np-logo"><img src="assets/wordmark.png" alt="Noxil" style="height:22px;width:auto;display:block;" /></div>
-          <div class="np-item on">PLAY</div>
-          <div class="np-item">VERSIONS</div>
-          <div class="np-item">MODS</div>
-          <div class="np-item">SHADERS</div>
-          <div class="np-item">RESOURCE PACKS</div>
-          <div class="np-item">COSMETICS</div>
-          <div class="np-item">SKINS</div>
-          <div class="np-item">SETTINGS</div>
-        </div>
         <div class="np-main">
-          <div class="np-eye">READY TO PLAY</div>
-          <div class="np-h">NOXIL<br>CLIENT</div>
-          <div class="np-sub">Noxil Client 26.3 &bull; Fabric</div>
-          <div class="np-row">
-            <span class="np-inst">Version &nbsp; 26.3 &#9662;</span>
-            <span class="np-inst">Profile &nbsp; TTMMario &#9662;</span>
-          </div>
-          <div class="np-row"><span class="np-launch">&#9654; LAUNCH</span></div>
-          <div class="np-cards">
-            <div class="np-card"><small>FREE CAPE</small><strong>Noxil Cape</strong></div>
-            <div class="np-card"><small>COSMETICS</small><strong>Wings &amp; Capes</strong></div>
-            <div class="np-card"><small>STORE</small><strong>Coins or Card</strong></div>
-          </div>
+          <div class="np-title">Noxil</div>
+          <div class="np-ver"><span class="np-arrow">&#8249;</span> 26.3 Java <span class="np-arrow">&#8250;</span></div>
+          <div class="np-launch">Launch</div>
+          <div class="np-nav"><span class="on">Home</span><span>Locker</span><span>Settings</span></div>
         </div>
         <div class="np-panel">
+          <div class="np-tabs"><span>Cloaks</span><span>Scarves</span><span class="on">Hats</span><span>Pets</span><span>Market</span></div>
+          <div class="np-locker">
+            <div class="np-pet"></div>
+            <div class="np-skin"><div class="head"></div><div class="torso"></div><div class="arm l"></div><div class="arm r"></div><div class="leg l"></div><div class="leg r"></div></div>
+          </div>
+          <div class="np-cape-preview"></div>
+        </div>
+        <div class="np-panel" style="display:none">
           <div class="np-skin">
             <div class="head"></div>
             <div class="arm l"></div>
@@ -2202,9 +2396,10 @@
           <h2 class="section-title">Pay with Coins or with your card.</h2>
         </div>
         <p class="section-note">
-          Noxil Cape (free), 5 animated HD capes (€4.00 each), 3D Wings and 3D Pets. Buy with Noxil Coins or with your card.
+          Noxil Caduceus HD (new themed animated cape), 6 animated HD capes, 3D Wings (Dragon, Angel, Demon, Seraph), 3D Pets (T-Rex, Cat, Dog, Kitty, Kitsu, Stinkerbell) and 6 blocky Hats (Santa, Witch, Present, Top Hat Black / White / Gray). Buy with Noxil Coins or with your card.
         </p>
       </div>
+      <div class="store-filter-bar"><span class="on">All</span><span>HD Capes</span><span>Wings</span><span>Pets</span><span>Hats</span></div>
 
       <div class="store-packs" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px">
         <article class="market-card" style="padding:18px">
@@ -2215,6 +2410,7 @@
             <li>or Wings Dragon (4,000 Coins)</li>
             <li>or 2 Pets: Dog / Cat (2,000 each)</li>
             <li>or 1 Pet T-Rex (3,000) + 1,000 left</li>
+            <li>or all 6 Hats (2,400 total) + 1,600 left</li>
           </ul>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
             <strong style="font-size:1.15rem;color:#fff">&euro;4.99</strong>
@@ -2239,10 +2435,10 @@
           <div class="market-meta"><strong>Elite Pack</strong><span class="market-price">25,000 Coins</span></div>
           <p style="color:var(--text-dim);font-size:0.84rem;margin:8px 0 6px">25,000 Noxil Coins. What you can buy with it:</p>
           <ul style="color:#dce9fb;font-size:0.82rem;margin:0 0 12px 16px;padding:0;line-height:1.55">
-            <li>All 3 Wings (Dragon + Angel + Demon = 18,000)</li>
-            <li>+ all 3 Pets (Dog + Cat + T-Rex = 7,000)</li>
-            <li>or all 5 animated HD Capes (20,000)</li>
-            <li>or 2 HD Capes + Wings Angel + Pet T-Rex</li>
+            <li>All 4 Wings (Dragon + Angel + Demon + Seraph = 24,000)</li>
+            <li>+ all 6 Pets (T-Rex, Cat, Dog, Kitty, Kitsu, Stinkerbell = 9,300)</li>
+            <li>or all 6 animated HD Capes (24,000)</li>
+            <li>or 2 HD Capes + Wings Seraph + Pet T-Rex + Hats</li>
           </ul>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
             <strong style="font-size:1.15rem;color:#fff">&euro;24.99</strong>
@@ -2252,17 +2448,18 @@
       </div>
 
       <h3 style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;color:#fff;margin:6px 0 2px">Cosmetics in the Store</h3>
-      <p style="color:var(--text-dim);font-size:0.86rem;margin:0 0 4px">Noxil Cape (free, no card needed), 5 animated HD capes at &euro;4.00 (4,000 Coins), 3D Wings and 3D Pets (Dog, Cat and cute T-Rex).</p>
+      <p style="color:var(--text-dim);font-size:0.86rem;margin:0 0 4px">Noxil Caduceus HD (black &amp; gold animated cape), 5 colour HD animated capes at &euro;4.00 (4,000 Coins), 3D Wings (Dragon, Angel, Demon, Seraph), 3D Pets (Dog, Cat, T-Rex, Kitty, Kitsu, Stinkerbell) and 6 Hats (Santa, Witch, Present, Top Hat Black / White / Gray).</p>
       <div class="market-grid" id="store-grid" style="margin-top:12px;margin-bottom:22px">
         <div class="market-skeleton"></div>
         <div class="market-skeleton"></div>
         <div class="market-skeleton"></div>
       </div>
       <div class="store-includes" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;color:var(--text-dim);font-size:0.82rem">
-        <span class="np-inst">Free Noxil Cape</span>
-        <span class="np-inst">5 Animated HD Capes &mdash; &euro;4.00</span>
-        <span class="np-inst">3D Wings (Dragon, Angel, Demon)</span>
-        <span class="np-inst">3D Pets (Dog, Cat, T-Rex)</span>
+        <span class="np-inst">New: Noxil Caduceus HD</span>
+        <span class="np-inst">6 Animated HD Capes &mdash; &euro;4.00</span>
+        <span class="np-inst">3D Wings (Dragon, Angel, Demon, Seraph)</span>
+        <span class="np-inst">3D Pets (T-Rex, Cat, Dog, Kitty, Kitsu, Stinkerbell)</span>
+        <span class="np-inst">6 Blocky Hats (300&ndash;500 Coins)</span>
         <span class="np-inst">Visa &bull; Mastercard &bull; Amex via Stripe</span>
       </div>
     </section>
@@ -2274,7 +2471,7 @@
           <h2 class="section-title">Community Marketplace</h2>
         </div>
         <p class="section-note">
-          All capes made by the community. Free capes need no card. HD animated capes, 3D Wings, 3D Pets and the free Noxil Cape are in the Store above.
+          All capes made by the community. Free capes need no card. HD animated capes, 3D Wings, 3D Pets and Hats are in the Store above.
         </p>
       </div>
 
@@ -3008,11 +3205,25 @@
 
       function previewKind(cape) {
         const n = String((cape && cape.name) || '').toLowerCase();
+        if (n.includes('hat')) {
+          const style = n.includes('santa') ? 'santa'
+            : (n.includes('witch') ? 'witch'
+            : (n.includes('present') ? 'present'
+            : (n.includes('black') ? 'topblack'
+            : (n.includes('white') ? 'topwhite' : 'topgray'))));
+          return { type: 'hat', style: style };
+        }
         if (n.includes('wing')) {
-          return { type: 'wings', style: n.includes('angel') ? 'angel' : (n.includes('demon') ? 'demon' : 'dragon') };
+          return { type: 'wings', style: n.includes('seraph') ? 'seraph' : (n.includes('angel') ? 'angel' : (n.includes('demon') ? 'demon' : 'dragon')) };
         }
         if (n.includes('pet')) {
-          return { type: 'pet', style: n.includes('trex') || n.includes('t-rex') ? 'trex' : (n.includes('cat') ? 'cat' : 'dog') };
+          let style = 'dog';
+          if (n.includes('trex') || n.includes('t-rex')) style = 'trex';
+          else if (n.includes('kitty')) style = 'kitty';
+          else if (n.includes('kitsu')) style = 'kitsu';
+          else if (n.includes('stinkerbell')) style = 'stinkerbell';
+          else if (n.includes('cat')) style = 'cat';
+          return { type: 'pet', style: style };
         }
         return { type: 'cape', style: '' };
       }
@@ -3124,7 +3335,92 @@
           eyes(1.1, 16.6, 1.5, 1.5, 0.7, 0.9);
           faceQuad(-1.1, 16.6, 1.5, 1.5, eye, true);
           faceQuad(1.1, 16.6, 1.5, 1.5, eye, true);
-          faceQuad(0, 15.6, 0.8, 0.6, pink, true);
+          faceQuad(0, 15.6, 0.8, 0.6, '#ee8aa8', true);
+        } else if (style === 'kitty') {
+          const fur = '#9aa0ac', fur2 = '#b6bcc8', white = '#eceef4', inner = '#eeaab4', dark = '#1e1c26', santa = '#d62c34', trim = '#f6f6f8', collar = '#e8607e', bell = '#f5c74a';
+          const wag = Math.sin(t * 2.2) * 0.9;
+          block(wag * 1.6 + 1.9, 4.0, 1.4, 1.4, 2.4, fur);
+          block(wag * 1.0 + 1.2, 4.9, 2.2, 2.2, 2.8, fur);
+          block(-1.5, 1.5, 1.8, 1.6, 2.6, fur2);
+          block(1.5, 1.5, 1.8, 1.6, 2.6, fur2);
+          block(0, 5.6, 4.8, 4.6, 4.8, fur);
+          faceQuad(0, 5.4, 3.0, 3.2, white, true);
+          faceQuad(0, 8.35, 4.4, 0.7, collar, false);
+          faceQuad(0, 7.5, 1.1, 1.1, bell, true);
+          const hx = wag * 1.1;
+          block(hx, 12.4, 5.2, 4.4, 4.6, fur2);
+          block(hx - 1.9, 15.2, 1.3, 1.6, 1.3, fur2);
+          block(hx + 1.9, 15.2, 1.3, 1.6, 1.3, fur2);
+          faceQuad(hx - 1.9, 15.0, 0.6, 0.8, inner, true);
+          faceQuad(hx + 1.9, 15.0, 0.6, 0.8, inner, true);
+          faceQuad(hx, 11.0, 2.8, 1.8, white, true);
+          faceQuad(hx, 11.65, 0.8, 0.55, '#e87a96', true);
+          faceQuad(hx - 2.2, 11.6, 0.7, 0.5, '#f2a0b4', true);
+          faceQuad(hx + 2.2, 11.6, 0.7, 0.5, '#f2a0b4', true);
+          faceQuad(hx - 1.35, 13.0, 1.4, 1.5, dark, true);
+          faceQuad(hx + 1.35, 13.0, 1.4, 1.5, dark, true);
+          faceQuad(hx - 1.5, 13.35, 0.4, 0.4, '#ffffff', true);
+          faceQuad(hx + 1.2, 13.35, 0.4, 0.4, '#ffffff', true);
+          block(hx, 16.1, 5.2, 1.0, 4.4, trim);
+          block(hx + 0.2, 17.7, 3.6, 1.7, 3.6, santa);
+          block(hx + 0.8, 19.0, 1.8, 1.4, 1.8, santa);
+          block(hx + 1.9, 20.2, 1.2, 1.2, 1.2, trim);
+        } else if (style === 'kitsu') {
+          const fur = '#e88a3a', fur2 = '#f29a48', cream = '#f8ecd8', dark = '#3a2216', inner = '#f6d2a2', scarf = '#2e9c96', scarf2 = '#5cc8c0', paw = '#8a4e22';
+          const wag = Math.sin(t * 2.8) * 1.0;
+          block(wag * 2.0 + 2.2, 5.0, 1.6, 1.6, 2.4, fur);
+          block(wag * 1.4 + 1.3, 6.2, 2.4, 2.4, 2.8, fur);
+          block(wag * 2.4 + 3.0, 7.2, 1.3, 1.3, 1.8, cream);
+          block(-1.5, 1.5, 1.8, 1.6, 2.6, paw);
+          block(1.5, 1.5, 1.8, 1.6, 2.6, paw);
+          block(0, 5.6, 4.8, 4.6, 4.8, fur);
+          faceQuad(0, 5.4, 3.2, 3.4, cream, true);
+          const hx = wag * 0.7;
+          block(hx, 12.4, 5.2, 4.4, 4.6, fur2);
+          block(hx - 1.9, 15.4, 1.4, 2.2, 1.3, dark);
+          block(hx + 1.9, 15.4, 1.4, 2.2, 1.3, dark);
+          faceQuad(hx - 1.9, 15.6, 0.7, 1.2, inner, true);
+          faceQuad(hx + 1.9, 15.6, 0.7, 1.2, inner, true);
+          faceQuad(hx - 1.6, 13.6, 1.2, 1.6, cream, true);
+          faceQuad(hx + 1.6, 13.6, 1.2, 1.6, cream, true);
+          faceQuad(hx, 11.2, 3.0, 1.9, cream, true);
+          faceQuad(hx - 1.3, 12.7, 1.1, 1.2, dark, true);
+          faceQuad(hx + 1.3, 12.7, 1.1, 1.2, dark, true);
+          faceQuad(hx - 1.45, 12.95, 0.35, 0.35, '#ffffff', true);
+          faceQuad(hx + 1.15, 12.95, 0.35, 0.35, '#ffffff', true);
+          faceQuad(hx, 11.7, 0.8, 0.55, dark, true);
+          faceQuad(0, 9.0, 4.8, 0.9, scarf, false);
+          faceQuad(0, 9.25, 4.2, 0.3, scarf2, false);
+          block(1.6, 8.2, 0.9, 1.4, 0.5, scarf);
+          faceQuad(1.6, 7.6, 0.9, 0.35, '#e2c060', false);
+        } else if (style === 'stinkerbell') {
+          const fur = '#34303e', fur2 = '#4a4658', white = '#eeecf4', grey = '#8e8c9e', inner = '#ee96aa', dark = '#14121c', collar = '#6e6a80';
+          const wag = Math.sin(t * 2.4) * 1.0;
+          block(wag * 2.0 + 2.4, 6.0, 2.2, 2.2, 2.6, fur);
+          block(wag * 2.6 + 3.0, 8.6, 2.0, 2.0, 2.2, fur);
+          faceQuad(wag * 2.6 + 3.0, 8.6, 1.2, 1.6, white, true);
+          block(wag * 1.5 + 1.6, 5.2, 2.6, 2.6, 2.8, fur);
+          block(-1.5, 1.5, 1.8, 1.6, 2.6, fur2);
+          block(1.5, 1.5, 1.8, 1.6, 2.6, fur2);
+          block(0, 5.6, 4.8, 4.6, 4.8, fur);
+          faceQuad(0, 5.4, 3.0, 3.4, '#56526a', true);
+          const hx = wag * 0.8;
+          block(hx, 12.4, 5.2, 4.4, 4.6, fur);
+          faceQuad(hx, 13.2, 1.7, 4.0, white, false);
+          faceQuad(hx - 0.55, 13.2, 0.6, 4.0, grey, false);
+          block(hx - 1.9, 15.2, 1.3, 1.8, 1.3, fur);
+          block(hx + 1.9, 15.2, 1.3, 1.8, 1.3, fur);
+          faceQuad(hx - 1.9, 15.0, 0.6, 0.9, inner, true);
+          faceQuad(hx + 1.9, 15.0, 0.6, 0.9, inner, true);
+          faceQuad(hx - 1.75, 12.9, 1.6, 1.7, dark, true);
+          faceQuad(hx + 1.75, 12.9, 1.6, 1.7, dark, true);
+          faceQuad(hx - 1.95, 13.3, 0.45, 0.45, '#ffffff', true);
+          faceQuad(hx + 1.55, 13.3, 0.45, 0.45, '#ffffff', true);
+          faceQuad(hx, 11.1, 2.6, 1.5, white, true);
+          faceQuad(hx, 11.55, 0.75, 0.5, '#ee8aa8', true);
+          faceQuad(hx - 2.15, 11.5, 0.6, 0.45, '#b6607a', true);
+          faceQuad(hx + 2.15, 11.5, 0.6, 0.45, '#b6607a', true);
+          faceQuad(0, 8.85, 4.4, 0.75, collar, false);
         } else {
           const body = '#b07a45', head = '#d9a066', ear = '#6b4423', snout = '#f2d7b6';
           const wag = Math.sin(t * 3.2) * 1.0;
@@ -3144,11 +3440,144 @@
         }
       }
 
+      // Blocky 3D hats: Santa, Witch, Present and Top Hat (black / white / gray).
+      function drawHatPreview(ctx, style, now) {
+        const W = 520, H = 420;
+        ctx.clearRect(0, 0, W, H);
+        const t = now / 1000;
+        const bob = Math.sin(t * 2.1) * 6;
+        const u = 36, cx = 260, top = 268 + bob;
+        const R = (x, y, w, h, col, rad) => {
+          const px = cx + x * u, py = top + y * u, pw = w * u, ph = h * u;
+          ctx.fillStyle = col;
+          if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(px, py, pw, ph, (rad || 0) * u); ctx.fill(); }
+          else ctx.fillRect(px, py, pw, ph);
+        };
+        const C = (x, y, w, h, col) => R(x - w / 2, y, w, h, col, 0);
+        // dark blocky mannequin like the reference store cards
+        C(0, 0, 5.0, 4.6, '#3a3a46');
+        C(0, 0.4, 4.2, 3.8, '#4a4a5a');
+        const blink = Math.sin(t * 1.7) > 0.94;
+        if (blink) { C(-1.2, 2.2, 0.9, 0.25, '#f5c74a'); C(1.2, 2.2, 0.9, 0.25, '#f5c74a'); }
+        else { C(-1.2, 2.0, 0.9, 1.0, '#f5c74a'); C(1.2, 2.0, 0.9, 1.0, '#f5c74a'); }
+        C(0, 4.7, 6.4, 1.4, '#2a2a34');
+        C(0, 6.0, 5.0, 3.0, '#22222c');
+        if (style === 'santa') {
+          R(-2.95, -0.85, 5.9, 1.05, '#c8c8d2', 0.5);
+          R(-2.95, -0.9, 5.9, 0.95, '#f6f6f8', 0.45);
+          for (let x = -2.4; x <= 2.4; x += 0.8) R(x - 0.35, -0.85, 0.7, 0.8, '#ffffff', 0.35);
+          R(-2.5, -2.4, 4.9, 1.7, '#b3202c', 0.3);
+          R(-2.5, -2.45, 4.9, 1.55, '#d62c34', 0.3);
+          R(-2.4, -2.4, 1.6, 1.4, '#ea4a52', 0.25);
+          R(-1.7, -3.6, 3.0, 1.5, '#c62a34', 0.3);
+          R(-1.5, -3.65, 2.6, 1.35, '#d62c34', 0.3);
+          R(-0.3, -4.7, 1.8, 1.4, '#c62a34', 0.25);
+          R(0.9, -5.2, 1.55, 1.55, '#e2e2e8', 0.78);
+          R(0.9, -5.25, 1.45, 1.45, '#fbfbfd', 0.72);
+        } else if (style === 'witch') {
+          R(-4.2, -0.95, 8.4, 1.0, '#3c1e66', 0.45);
+          R(-4.1, -1.05, 8.2, 0.85, '#5e34a0', 0.42);
+          ctx.fillStyle = '#4a2680';
+          ctx.beginPath(); ctx.moveTo(cx - 2.5 * u, top - 1.0 * u); ctx.lineTo(cx + 2.5 * u, top - 1.0 * u); ctx.lineTo(cx + 0.9 * u, top - 6.4 * u); ctx.lineTo(cx + 0.1 * u, top - 6.7 * u); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#7a48c2';
+          ctx.beginPath(); ctx.moveTo(cx - 2.2 * u, top - 1.0 * u); ctx.lineTo(cx + 2.2 * u, top - 1.0 * u); ctx.lineTo(cx + 0.6 * u, top - 6.2 * u); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#9668dc';
+          ctx.beginPath(); ctx.moveTo(cx - 2.1 * u, top - 1.0 * u); ctx.lineTo(cx - 0.7 * u, top - 1.0 * u); ctx.lineTo(cx + 0.1 * u, top - 5.6 * u); ctx.closePath(); ctx.fill();
+          R(-2.35, -2.15, 4.7, 0.85, '#f5c74a', 0.05);
+          R(-2.35, -2.15, 4.7, 0.3, '#ffe896', 0.05);
+          R(-0.55, -2.6, 1.25, 1.75, '#ffe896', 0.2);
+          R(-0.25, -2.25, 0.65, 1.05, '#3c1e66', 0.12);
+          R(0.2, -6.7, 1.1, 0.7, '#3c1e66', 0.3);
+          const sp = 0.5 + 0.5 * Math.sin(t * 3.0);
+          ctx.fillStyle = 'rgba(220,180,255,' + (0.4 + 0.5 * sp) + ')';
+          ctx.beginPath(); ctx.arc(cx - 3.1 * u, top - 1.4 * u, 0.22 * u, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(cx + 3.15 * u, top - 1.3 * u, 0.22 * u, 0, Math.PI * 2); ctx.fill();
+        } else if (style === 'present') {
+          R(-2.7, -2.85, 5.4, 2.95, '#8e1822', 0.35);
+          R(-2.65, -3.05, 5.3, 2.9, '#ce2c34', 0.3);
+          R(-2.65, -3.1, 5.3, 0.55, '#ea464c', 0.2);
+          R(-0.55, -3.0, 1.1, 2.85, '#f5c74a', 0.05);
+          R(-0.3, -3.0, 0.55, 2.85, '#ffe896', 0.05);
+          R(-2.65, -1.85, 5.3, 0.8, '#f5c74a', 0.02);
+          R(-2.65, -1.9, 5.3, 0.35, '#ffe896', 0.02);
+          ctx.fillStyle = '#f5c74a';
+          ctx.beginPath(); ctx.moveTo(cx, top - 3.0 * u); ctx.lineTo(cx - 2.4 * u, top - 4.6 * u); ctx.lineTo(cx - 2.9 * u, top - 4.0 * u); ctx.lineTo(cx - 0.7 * u, top - 3.0 * u); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(cx, top - 3.0 * u); ctx.lineTo(cx + 2.4 * u, top - 4.6 * u); ctx.lineTo(cx + 2.9 * u, top - 4.0 * u); ctx.lineTo(cx + 0.7 * u, top - 3.0 * u); ctx.closePath(); ctx.fill();
+          R(0, -3.55, 1.25, 1.1, '#ffe896', 0.5);
+          R(-2.2, -4.3, 1.0, 0.55, '#3a9a50', 0.25);
+          R(2.2, -4.3, 1.0, 0.55, '#3a9a50', 0.25);
+          R(0, -4.25, 0.5, 0.5, '#d62c34', 0.25);
+        } else {
+          const pal = style === 'topblack' ? ['#1c1c24', '#3a3a48', '#26262f', '#0e0e14', '#6a6a7e']
+            : (style === 'topwhite' ? ['#efeade', '#ffffff', '#f8f4ea', '#cec6b4', '#f5c74a']
+            : ['#8e90a0', '#b4b6c6', '#9ea0b2', '#626474', '#f2f4ff']);
+          R(-4.05, -0.9, 8.1, 1.0, pal[3], 0.45);
+          R(-4.0, -0.98, 8.0, 0.88, pal[0], 0.42);
+          R(-4.0, -0.98, 8.0, 0.35, pal[1], 0.3);
+          R(-2.65, -5.7, 5.3, 4.85, pal[3], 0.3);
+          R(-2.6, -5.75, 5.2, 4.8, pal[0], 0.28);
+          R(-2.6, -5.75, 1.1, 4.5, pal[1], 0.24);
+          R(-2.35, -5.95, 4.7, 1.0, pal[1], 0.5);
+          R(-2.6, -2.75, 5.2, 0.95, pal[2], 0.03);
+          R(-2.6, -2.78, 5.2, 0.3, pal[1], 0.02);
+          R(-0.8, -3.35, 1.6, 1.85, pal[4], 0.18);
+          R(-0.45, -3.0, 0.9, 1.15, '#1e1a28', 0.12);
+        }
+        // twinkles around the hat
+        for (let i = 0; i < 5; i++) {
+          const sx = cx + Math.sin(t * 0.8 + i * 1.9) * 150;
+          const sy = 110 + ((i * 47 + t * 18) % 150);
+          ctx.strokeStyle = 'rgba(255,220,235,0.6)'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(sx - 5, sy); ctx.lineTo(sx + 5, sy); ctx.moveTo(sx, sy - 5); ctx.lineTo(sx, sy + 5); ctx.stroke();
+        }
+      }
+
       // Big feathered 3D wings behind the player.
       function drawWingPreview(ctx, style, now) {
         const W = 600, H = 400;
         ctx.clearRect(0, 0, W, H);
         const t = now / 1000;
+        if (style === 'seraph') {
+          // White feathered blocky angel wings with golden halo, like the video.
+          const cx = 300, cy = 232;
+          const halo = ctx.createRadialGradient(cx, cy - 12, 8, cx, cy - 12, 190);
+          halo.addColorStop(0, 'rgba(255,224,150,0.5)');
+          halo.addColorStop(1, 'rgba(255,224,150,0)');
+          ctx.fillStyle = halo; ctx.fillRect(0, 0, W, H);
+          const layers = [
+            { n: 7, a0: -54, a1: 8, len: 172, w: 26, col: '#e6eeff', edge: '#b2c2e4' },
+            { n: 6, a0: -42, a1: 2, len: 136, w: 23, col: '#f8faff', edge: '#c0cfec' },
+            { n: 5, a0: -30, a1: -4, len: 100, w: 20, col: '#ffffff', edge: '#cdd9ef' }
+          ];
+          for (const side of [-1, 1]) {
+            for (const L of layers) {
+              for (let i = 0; i < L.n; i++) {
+                const tt = i / (L.n - 1);
+                const deg = L.a0 + (L.a1 - L.a0) * tt + Math.sin(t * 2.0 + i * 0.4 + L.n) * 4;
+                const a = deg * Math.PI / 180;
+                const len = L.len * (0.72 + 0.28 * Math.sin(tt * Math.PI));
+                const rx = cx + side * 14, ry = cy - 28;
+                const dx = side * Math.cos(a), dy = -Math.sin(a);
+                const px = -dy, py = dx;
+                const nx = rx + dx * len, ny = ry + dy * len;
+                ctx.beginPath();
+                ctx.moveTo(rx + px * L.w, ry + py * L.w);
+                ctx.lineTo(nx + px * 5, ny + py * 5);
+                ctx.lineTo(nx - px * 5, ny - py * 5);
+                ctx.lineTo(rx - px * L.w, ry - py * L.w);
+                ctx.closePath();
+                ctx.fillStyle = L.col; ctx.fill();
+                ctx.strokeStyle = L.edge; ctx.lineWidth = 2.5; ctx.stroke();
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(nx - 6, ny - 6, 12, 12);
+                ctx.strokeStyle = L.edge; ctx.strokeRect(nx - 6, ny - 6, 12, 12);
+              }
+            }
+          }
+          ctx.fillStyle = '#ffd66e'; ctx.beginPath(); ctx.arc(cx, cy - 34, 14, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff4c8'; ctx.beginPath(); ctx.arc(cx - 3, cy - 38, 6, 0, Math.PI * 2); ctx.fill();
+          return;
+        }
         const pal = style === 'angel' ? ['#9fb4d6', '#f2f7ff', '#ffe08a']
           : (style === 'demon' ? ['#0e061a', '#6b2bc0', '#e0a0ff'] : ['#06142e', '#1672d8', '#b8f0ff']);
         const cx = 300, cy = 226;
@@ -3290,6 +3719,10 @@
           stage.classList.add('pet-scene');
           steve.style.display = 'none';
           addPreviewCanvas(stage, 'pp-pet', 520, 420, (ctx, now) => drawBlockPet(ctx, kind.style, now));
+        } else if (kind.type === 'hat') {
+          stage.classList.add('pet-scene');
+          steve.style.display = 'none';
+          addPreviewCanvas(stage, 'pp-pet', 520, 420, (ctx, now) => drawHatPreview(ctx, kind.style, now));
         } else {
           const capeWrap = document.createElement('div');
           capeWrap.className = 'cape-wrap';
@@ -3440,7 +3873,13 @@
       }
       function isStoreItem(cape) {
         const name = String(cape.name || '').toLowerCase();
-        return name === 'noxil cape' || name.includes('wing') || name.includes('pet') || isHdCape(cape);
+        return name === 'noxil cape' || name.includes('wing') || name.includes('pet') || name.includes('hat') || isHdCape(cape);
+      }
+      // The old Noxil logo cape and the marker-less Angel Wings poster are replaced by
+      // Noxil Caduceus HD and Wings Seraph, so they never show up in the grids.
+      function isHiddenListing(cape) {
+        const name = String(cape.name || '').toLowerCase();
+        return name === 'noxil cape' || Number(cape.id) === 51 || name === 'angel wings';
       }
       function cardImage(cape, fromEndpoint) {
         if (fromEndpoint) return API + '/market/cape/' + encodeURIComponent(cape.id);
@@ -3448,23 +3887,34 @@
         return '';
       }
       function renderGrid(container, items, fromEndpoint, emptyMsg) {
+        if (!container) return;
         container.innerHTML = '';
         if (!items.length) {
           container.innerHTML = '<div class="market-card"><div class="market-cape empty">' + emptyMsg + '</div></div>';
           return;
         }
         const fragment = document.createDocumentFragment();
-        items.slice(0, 12).forEach(cape => fragment.appendChild(makeCard(cape, cardImage(cape, fromEndpoint))));
+        items.slice(0, 48).forEach(cape => {
+          try {
+            fragment.appendChild(makeCard(cape, cardImage(cape, fromEndpoint)));
+          } catch (err) {
+            console.error('Could not draw card for', cape && cape.name, err);
+          }
+        });
         container.appendChild(fragment);
+        if (!container.children.length) {
+          container.innerHTML = '<div class="market-card"><div class="market-cape empty">' + emptyMsg + '</div></div>';
+        }
       }
       function renderListings(list, fromEndpoint) {
-        listings = list;
+        const visible = (list || []).filter(c => !isHiddenListing(c));
+        listings = visible;
         useCapeEndpoint = fromEndpoint;
-        const storeList = list.filter(isStoreItem);
-        const marketList = list.filter(c => !isStoreItem(c));
+        const storeList = visible.filter(isStoreItem);
+        const marketList = visible.filter(c => !isStoreItem(c));
         renderGrid(storeGrid, storeList, fromEndpoint, 'The store is empty right now.');
         renderGrid(grid, marketList, fromEndpoint, 'No free community capes yet. Open the launcher Create tab to publish yours.');
-        if (capeCount) capeCount.textContent = String(list.length);
+        if (capeCount) capeCount.textContent = String(visible.length);
         refreshCardButtons();
       }
 
